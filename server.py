@@ -5,22 +5,32 @@ import logging
 from functools import wraps
 from datetime import timedelta
 
-from flask import Flask, request, jsonify, session
+from flask import Flask, request, jsonify
 from flask_cors import CORS
+
 from google.oauth2 import id_token
 from google.auth.transport import requests as google_requests
 
+from itsdangerous import URLSafeTimedSerializer, BadSignature, SignatureExpired
+
 
 # ==========================================
-# APP CONFIGURATION
+# CONFIGURATION
 # ==========================================
 
 app = Flask(__name__)
 
-app.secret_key = os.environ.get("FLASK_SECRET_KEY", "")
+logging.basicConfig(level=logging.INFO)
 
+SECRET_KEY = os.environ.get("FLASK_SECRET_KEY", "")
 GOOGLE_CLIENT_ID = os.environ.get("GOOGLE_CLIENT_ID", "")
 ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "")
+
+if not SECRET_KEY:
+    raise RuntimeError("FLASK_SECRET_KEY environment variable is required.")
+
+if not GOOGLE_CLIENT_ID:
+    app.logger.warning("GOOGLE_CLIENT_ID is not configured.")
 
 PUBLIC_ORIGIN = "https://glow-astro.onrender.com"
 ADMIN_ORIGIN = "https://glowastroadmin.onrender.com"
@@ -32,22 +42,20 @@ ALLOWED_ORIGINS = [
 
 DB_PATH = os.environ.get("DB_PATH", "glowastro.db")
 
-app.config.update(
-    SESSION_COOKIE_HTTPONLY=True,
-    SESSION_COOKIE_SECURE=True,
-    SESSION_COOKIE_SAMESITE="None",
-    PERMANENT_SESSION_LIFETIME=timedelta(days=1)
+TOKEN_MAX_AGE = 86400
+
+serializer = URLSafeTimedSerializer(
+    SECRET_KEY,
+    salt="glow-astro-auth-v1"
 )
 
 CORS(
     app,
     origins=ALLOWED_ORIGINS,
-    supports_credentials=True,
-    allow_headers=["Content-Type"],
+    supports_credentials=False,
+    allow_headers=["Content-Type", "Authorization"],
     methods=["GET", "POST", "DELETE", "OPTIONS"]
 )
-
-logging.basicConfig(level=logging.INFO)
 
 
 # ==========================================
@@ -79,6 +87,7 @@ def init_db():
                 birth_date TEXT DEFAULT '',
                 birth_time TEXT DEFAULT '',
                 birth_place TEXT DEFAULT '',
+                token_version INTEGER NOT NULL DEFAULT 0,
                 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
             )
         """)
@@ -93,6 +102,18 @@ def init_db():
             )
         """)
 
+        # Upgrade an older database if necessary.
+        columns = {
+            row["name"]
+            for row in db.execute("PRAGMA table_info(users)").fetchall()
+        }
+
+        if "token_version" not in columns:
+            db.execute("""
+                ALTER TABLE users
+                ADD COLUMN token_version INTEGER NOT NULL DEFAULT 0
+            """)
+
         db.commit()
 
 
@@ -100,7 +121,7 @@ init_db()
 
 
 # ==========================================
-# HELPER FUNCTIONS
+# RESPONSE HELPERS
 # ==========================================
 
 def json_error(message, status=400):
@@ -118,32 +139,6 @@ def valid_origin():
     return origin in ALLOWED_ORIGINS
 
 
-def require_user(function):
-
-    @wraps(function)
-    def wrapper(*args, **kwargs):
-
-        if session.get("role") != "user" or not session.get("email"):
-            return json_error("Please sign in again.", 401)
-
-        return function(*args, **kwargs)
-
-    return wrapper
-
-
-def require_admin(function):
-
-    @wraps(function)
-    def wrapper(*args, **kwargs):
-
-        if session.get("role") != "admin":
-            return json_error("Admin login required.", 401)
-
-        return function(*args, **kwargs)
-
-    return wrapper
-
-
 def require_valid_origin(function):
 
     @wraps(function)
@@ -158,8 +153,119 @@ def require_valid_origin(function):
 
 
 # ==========================================
-# HEALTH CHECK
+# TOKEN MANAGEMENT
 # ==========================================
+
+def create_token(email, role, version=0):
+
+    return serializer.dumps({
+        "email": email,
+        "role": role,
+        "version": version
+    })
+
+
+def get_token_data():
+
+    authorization = request.headers.get("Authorization", "")
+
+    if not authorization.startswith("Bearer "):
+        return None
+
+    token = authorization[7:].strip()
+
+    if not token:
+        return None
+
+    try:
+
+        data = serializer.loads(
+            token,
+            max_age=TOKEN_MAX_AGE
+        )
+
+        return data
+
+    except SignatureExpired:
+
+        return None
+
+    except BadSignature:
+
+        return None
+
+    except Exception:
+
+        app.logger.exception("Token verification error")
+
+        return None
+
+
+def require_user(function):
+
+    @wraps(function)
+    def wrapper(*args, **kwargs):
+
+        data = get_token_data()
+
+        if not data or data.get("role") != "user":
+            return json_error("Please sign in again.", 401)
+
+        email = data.get("email", "")
+
+        if not email:
+            return json_error("Invalid login token.", 401)
+
+        with get_db() as db:
+
+            user = db.execute("""
+                SELECT email, token_version
+                FROM users
+                WHERE email = ?
+            """, (email,)).fetchone()
+
+        if not user:
+            return json_error("User not found. Please sign in again.", 401)
+
+        if data.get("version") != user["token_version"]:
+            return json_error("Your login has expired. Please sign in again.", 401)
+
+        request.auth_email = email
+
+        return function(*args, **kwargs)
+
+    return wrapper
+
+
+def require_admin(function):
+
+    @wraps(function)
+    def wrapper(*args, **kwargs):
+
+        data = get_token_data()
+
+        if not data or data.get("role") != "admin":
+            return json_error("Admin login required.", 401)
+
+        request.auth_email = data.get("email", "admin")
+
+        return function(*args, **kwargs)
+
+    return wrapper
+
+
+# ==========================================
+# HOMEPAGE AND HEALTH CHECK
+# ==========================================
+
+@app.get("/")
+def home():
+
+    return jsonify({
+        "success": True,
+        "message": "Welcome to Glow Astro Backend."
+    })
+
 
 @app.get("/api/health")
 def health():
@@ -213,30 +319,28 @@ def google_login():
 
                 ON CONFLICT(email)
                 DO UPDATE SET name = excluded.name
-
             """, (email, name))
+
+            user = db.execute("""
+                SELECT token_version
+                FROM users
+                WHERE email = ?
+            """, (email,)).fetchone()
 
             db.commit()
 
-        session.clear()
+        token = create_token(
+            email,
+            "user",
+            user["token_version"]
+        )
 
-        session.permanent = True
-
-        session["email"] = email
-
-        session["name"] = name
-
-        session["role"] = "user"
-
-        response = jsonify({
+        return jsonify({
             "success": True,
             "name": name,
-            "email": email
+            "email": email,
+            "token": token
         })
-
-        response.headers["Cache-Control"] = "no-store"
-
-        return response
 
     except Exception:
 
@@ -246,14 +350,14 @@ def google_login():
 
 
 # ==========================================
-# GET USER PROFILE
+# USER PROFILE
 # ==========================================
 
 @app.get("/api/profile")
 @require_user
 def get_profile():
 
-    email = session["email"]
+    email = request.auth_email
 
     with get_db() as db:
 
@@ -276,10 +380,6 @@ def get_profile():
     })
 
 
-# ==========================================
-# SAVE USER PROFILE
-# ==========================================
-
 @app.post("/api/profile")
 @require_valid_origin
 @require_user
@@ -288,9 +388,7 @@ def save_profile():
     data = request.get_json(silent=True) or {}
 
     birth_date = str(data.get("birthDate", "")).strip()
-
     birth_time = str(data.get("birthTime", "")).strip()
-
     birth_place = str(data.get("birthPlace", "")).strip()
 
     if not birth_date or not birth_time or not birth_place:
@@ -299,20 +397,16 @@ def save_profile():
     if len(birth_place) > 150:
         return json_error("Birth place is too long.")
 
-    email = session["email"]
+    email = request.auth_email
 
     with get_db() as db:
 
         db.execute("""
             UPDATE users
-
-            SET
-                birth_date = ?,
+            SET birth_date = ?,
                 birth_time = ?,
                 birth_place = ?
-
             WHERE email = ?
-
         """, (
             birth_date,
             birth_time,
@@ -329,14 +423,14 @@ def save_profile():
 
 
 # ==========================================
-# USER: GET MESSAGES
+# USER MESSAGES
 # ==========================================
 
 @app.get("/api/messages")
 @require_user
 def get_user_messages():
 
-    email = session["email"]
+    email = request.auth_email
 
     with get_db() as db:
 
@@ -353,10 +447,6 @@ def get_user_messages():
     })
 
 
-# ==========================================
-# USER: SEND MESSAGE
-# ==========================================
-
 @app.post("/api/messages")
 @require_valid_origin
 @require_user
@@ -372,7 +462,7 @@ def send_user_message():
     if len(message) > 2000:
         return json_error("Message is too long.")
 
-    email = session["email"]
+    email = request.auth_email
 
     with get_db() as db:
 
@@ -407,20 +497,20 @@ def admin_login():
     if password != ADMIN_PASSWORD:
         return json_error("Incorrect admin password.", 401)
 
-    session.clear()
-
-    session.permanent = True
-
-    session["role"] = "admin"
+    token = create_token(
+        "admin",
+        "admin"
+    )
 
     return jsonify({
         "success": True,
-        "message": "Admin login successful."
+        "message": "Admin login successful.",
+        "token": token
     })
 
 
 # ==========================================
-# ADMIN: GET ALL MESSAGES
+# ADMIN: VIEW ALL MESSAGES
 # ==========================================
 
 @app.get("/api/admin/messages")
@@ -476,7 +566,9 @@ def admin_send_message():
     with get_db() as db:
 
         user = db.execute("""
-            SELECT email FROM users WHERE email = ?
+            SELECT email
+            FROM users
+            WHERE email = ?
         """, (email,)).fetchone()
 
         if not user:
@@ -507,7 +599,8 @@ def delete_message(message_id):
     with get_db() as db:
 
         db.execute("""
-            DELETE FROM messages WHERE id = ?
+            DELETE FROM messages
+            WHERE id = ?
         """, (message_id,))
 
         db.commit()
@@ -527,25 +620,25 @@ def delete_message(message_id):
 @require_user
 def delete_account():
 
-    email = session["email"]
+    email = request.auth_email
 
     with get_db() as db:
 
         db.execute("""
-            DELETE FROM messages WHERE email = ?
+            DELETE FROM messages
+            WHERE email = ?
         """, (email,))
 
         db.execute("""
-            DELETE FROM users WHERE email = ?
+            DELETE FROM users
+            WHERE email = ?
         """, (email,))
 
         db.commit()
 
-    session.clear()
-
     return jsonify({
         "success": True,
-        "message": "Account deleted."
+        "message": "Account deleted successfully."
     })
 
 
@@ -557,7 +650,8 @@ def delete_account():
 @require_valid_origin
 def logout():
 
-    session.clear()
+    # Tokens are held by the frontend.
+    # The frontend must discard its token on logout.
 
     return jsonify({
         "success": True,
@@ -584,7 +678,7 @@ def server_error(error):
 
 
 # ==========================================
-# RUN SERVER
+# START SERVER
 # ==========================================
 
 if __name__ == "__main__":
