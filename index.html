@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Glow Astro | Moonlight Astrology</title>
+
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -18,7 +19,9 @@
   --panel:#19132b;
   --muted:#c1b4d6;
 }
+
 * { box-sizing:border-box; margin:0; padding:0; }
+
 body {
   background:
     radial-gradient(ellipse at 50% 0%,#513078 0%,transparent 40%),
@@ -28,6 +31,7 @@ body {
   font-family:Inter,Arial,sans-serif;
   min-height:100vh;
 }
+
 button,input { font:inherit; }
 button { cursor:pointer; }
 .hidden { display:none!important; }
@@ -37,15 +41,18 @@ button { cursor:pointer; }
   margin:auto;
   padding:20px 0 45px;
 }
+
 .brand {
   text-align:center;
   padding:32px 10px;
 }
+
 .brand .moon {
   font-size:55px;
   color:var(--gold);
   text-shadow:0 0 30px #f3c875;
 }
+
 .brand h1 {
   font-family:Cinzel,serif;
   font-size:clamp(32px,7vw,53px);
@@ -54,11 +61,13 @@ button { cursor:pointer; }
   text-shadow:0 0 25px #d9a8ff88;
   margin:12px 0;
 }
+
 .brand p {
   color:#d2c1e7;
   letter-spacing:3px;
   font-size:11px;
 }
+
 .card {
   background:linear-gradient(145deg,#211832f5,#110d20f5);
   border:1px solid #75549b;
@@ -68,18 +77,22 @@ button { cursor:pointer; }
   box-shadow:0 12px 40px #0006,0 0 25px #a56de522;
   backdrop-filter:blur(12px);
 }
+
 h2 {
   font-family:Cinzel,serif;
   color:var(--gold);
   font-size:23px;
   margin-bottom:15px;
 }
+
 h3 { color:var(--gold); }
+
 .muted {
   color:var(--muted);
   font-size:14px;
   line-height:1.8;
 }
+
 .gold-button {
   width:100%;
   padding:15px;
@@ -91,10 +104,12 @@ h3 { color:var(--gold); }
   font-weight:700;
   transition:.25s;
 }
+
 .gold-button:hover {
   transform:translateY(-2px);
   box-shadow:0 0 22px #f5d18a66;
 }
+
 input {
   width:100%;
   padding:14px;
@@ -105,26 +120,32 @@ input {
   color:white;
   outline:none;
 }
+
 input:focus {
   border-color:var(--gold);
   box-shadow:0 0 12px #c99aff44;
 }
+
 label {
   color:#e8d9f7;
   font-size:13px;
 }
+
 .topbar {
   display:flex;
   justify-content:space-between;
   align-items:center;
   padding:12px 0;
 }
+
 .topbar strong {
   font-family:Cinzel,serif;
   color:var(--gold);
   letter-spacing:2px;
 }
+
 .menu-wrap { position:relative; }
+
 .menu-button {
   color:white;
   background:#291d3e;
@@ -133,6 +154,7 @@ label {
   padding:7px 15px;
   font-size:24px;
 }
+
 .menu {
   position:absolute;
   right:0;
@@ -145,6 +167,7 @@ label {
   overflow:hidden;
   box-shadow:0 10px 30px #0009;
 }
+
 .menu button {
   display:block;
   width:100%;
@@ -154,9 +177,11 @@ label {
   border:0;
   text-align:left;
 }
+
 .menu button:hover { background:#493264; }
 
 /* MOONLIGHT HERO */
+
 .moon-hero {
   min-height:300px;
   position:relative;
@@ -173,6 +198,7 @@ label {
     radial-gradient(circle at 50% 25%,#8d58c5 0%,transparent 32%),
     linear-gradient(180deg,#17102f,#080b20 75%,#10152b);
 }
+
 .moon-hero:before {
   content:"";
   position:absolute;
@@ -184,6 +210,7 @@ label {
   left:calc(50% - 80px);
   box-shadow:0 0 25px #ffda8c,0 0 70px #f4b85a,0 0 120px #ad70ed;
 }
+
 .moon-hero:after {
   content:"";
   position:absolute;
@@ -194,16 +221,20 @@ label {
   top:9px;
   left:calc(50% - 48px);
 }
+
 .hero-content {
   position:relative;
   z-index:2;
   margin-top:150px;
 }
+
 .hero-content h2 {
   font-size:27px;
   text-shadow:0 0 20px #c18cff;
 }
+
 .hero-content p { color:#e4d7f2; }
+
 .hero-stars {
   position:absolute;
   inset:0;
@@ -214,11 +245,13 @@ label {
   font-size:12px;
   pointer-events:none;
 }
+
 .account {
   border-left:3px solid var(--gold);
   padding-left:15px;
   line-height:2;
 }
+
 .youtube {
   display:flex;
   gap:18px;
@@ -228,7 +261,9 @@ label {
   padding:10px;
   border-radius:14px;
 }
+
 .youtube:hover { background:#ffffff0c; }
+
 .youtube img {
   width:90px;
   height:90px;
@@ -236,15 +271,18 @@ label {
   object-fit:cover;
   border:2px solid var(--gold2);
 }
+
 .youtube strong {
   color:var(--gold);
   font-size:18px;
 }
+
 .youtube small {
   display:block;
   color:#ffaaaa;
   margin-top:8px;
 }
+
 .message-list {
   height:320px;
   overflow-y:auto;
@@ -254,6 +292,7 @@ label {
   padding:12px;
   margin:15px 0;
 }
+
 .message {
   max-width:85%;
   background:#302044;
@@ -262,33 +301,40 @@ label {
   margin:10px 0;
   overflow-wrap:anywhere;
 }
+
 .message.mine {
   margin-left:auto;
   background:#67478d;
 }
+
 .message small {
   display:block;
   color:var(--gold);
   margin-bottom:6px;
 }
+
 .send-row {
   display:flex;
   gap:10px;
 }
+
 .send-row input { margin:0; }
 .send-row button { width:100px; margin:0; }
+
 .status {
   color:var(--gold);
   font-size:13px;
   margin-top:12px;
   min-height:20px;
 }
+
 .footer {
   text-align:center;
   color:#9583aa;
   padding:25px 0;
   font-size:12px;
 }
+
 @media(max-width:550px) {
   .card { padding:19px; }
   .brand { padding:20px 5px; }
@@ -302,6 +348,7 @@ label {
 <div class="container">
 
 <!-- LOGIN -->
+
 <section id="loginPage">
   <header class="brand">
     <div class="moon">☾ ✦</div>
@@ -326,7 +373,9 @@ label {
 </section>
 
 <!-- BIRTH DETAILS -->
+
 <section id="birthPage" class="hidden">
+
   <div class="topbar">
     <strong>☾ GLOW ASTRO</strong>
     <div class="menu-wrap">
@@ -358,16 +407,23 @@ label {
   <div class="card">
     <h2>✧ Birth Details</h2>
     <p class="muted">Enter your birth information.</p>
+
     <form id="birthForm">
       <label>Date of Birth</label>
       <input type="date" id="birthDate" required>
+
       <label>Time of Birth</label>
       <input type="time" id="birthTime" required>
+
       <label>Place of Birth</label>
       <input type="text" id="birthPlace"
         placeholder="Enter your birth city" required>
-      <button class="gold-button" type="submit">Save & Continue ✦</button>
+
+      <button class="gold-button" type="submit">
+        Save & Continue ✦
+      </button>
     </form>
+
     <p id="birthStatus" class="status"></p>
   </div>
 
@@ -388,7 +444,9 @@ label {
 </section>
 
 <!-- MESSAGES -->
+
 <section id="messagesPage" class="hidden">
+
   <div class="topbar">
     <strong>☾ GLOW ASTRO</strong>
     <div class="menu-wrap">
@@ -404,28 +462,39 @@ label {
   <div class="card">
     <h2>Messages</h2>
     <p class="muted">Connect with the Glow Astro team.</p>
+
     <div id="messageList" class="message-list"></div>
+
     <div class="send-row">
       <input id="messageInput" placeholder="Write a message...">
       <button class="gold-button" onclick="sendMessage()">Send</button>
     </div>
+
     <p id="messageStatus" class="status"></p>
+
     <button class="gold-button" onclick="showBirth()">Back</button>
   </div>
 </section>
 
 <!-- SUPPORT -->
+
 <section id="supportPage" class="hidden">
+
   <div class="topbar">
     <strong>☾ GLOW ASTRO</strong>
     <button class="menu-button" onclick="showBirth()">×</button>
   </div>
+
   <div class="card">
     <h2>Support Center</h2>
     <p class="muted">
       Need assistance? Send a message to the Glow Astro team.
     </p>
-    <button class="gold-button" onclick="showMessages()">Contact Glow Astro</button>
+
+    <button class="gold-button" onclick="showMessages()">
+      Contact Glow Astro
+    </button>
+
     <button class="gold-button" onclick="showBirth()">Back</button>
   </div>
 </section>
@@ -433,48 +502,72 @@ label {
 </div>
 
 <script>
-/* CHANGE THIS TO YOUR REAL RENDER PYTHON WEB SERVICE URL */
+
+/* BACKEND URL */
+
 const API = "https://glow-astro-backend.onrender.com";
 
 const GOOGLE_CLIENT_ID =
 "538134647437-r8r2adskjm07m2gfd0c5pl3mgok8rsea.apps.googleusercontent.com";
 
-let csrfToken = "";
 let currentUser = null;
 let messageTimer = null;
 
-async function api(path, options = {}) {
-  const headers = {...(options.headers || {})};
-  if (options.body) headers["Content-Type"] = "application/json";
-  if (csrfToken) headers["X-CSRF-Token"] = csrfToken;
 
-  const response = await fetch(API + path, {
-    ...options, headers, credentials:"include"
-  });
+/* API CONNECTION */
+
+async function api(path, options = {}) {
+
+  let response;
+
+  try {
+    response = await fetch(API + path, {
+      ...options,
+      headers: {
+        "Content-Type": "application/json",
+        ...(options.headers || {})
+      },
+      credentials: "include"
+    });
+  } catch (error) {
+    throw new Error(
+      "Cannot connect to Glow Astro backend. Check your backend URL and Render service."
+    );
+  }
 
   const text = await response.text();
+
   let data = {};
 
   try {
     data = text ? JSON.parse(text) : {};
   } catch {
-    throw new Error("Invalid server response. Check the backend.");
+    throw new Error("Invalid server response. Check backend logs.");
   }
 
   if (!response.ok) {
     throw new Error(data.error || "Server error: " + response.status);
   }
 
-  if (data.csrf_token) csrfToken = data.csrf_token;
-  if (data.csrfToken) csrfToken = data.csrfToken;
   return data;
 }
 
+
+/* PAGE NAVIGATION */
+
 function showPage(id) {
-  ["loginPage","birthPage","messagesPage","supportPage"]
-    .forEach(page => document.getElementById(page).classList.add("hidden"));
+
+  [
+    "loginPage",
+    "birthPage",
+    "messagesPage",
+    "supportPage"
+  ].forEach(page => {
+    document.getElementById(page).classList.add("hidden");
+  });
 
   document.getElementById(id).classList.remove("hidden");
+
   closeMenus();
 
   if (id !== "messagesPage" && messageTimer) {
@@ -489,42 +582,63 @@ function closeMenus() {
 }
 
 function toggleMenu() {
+
   const messagesVisible =
     !document.getElementById("messagesPage").classList.contains("hidden");
-  document.getElementById(messagesVisible ? "menuMessages" : "menu")
-    .classList.toggle("hidden");
+
+  document.getElementById(
+    messagesVisible ? "menuMessages" : "menu"
+  ).classList.toggle("hidden");
 }
 
-function showBirth() { showPage("birthPage"); }
-function showSupport() { showPage("supportPage"); }
-
-async function showMessages() {
-  showPage("messagesPage");
-  await loadMessages();
-  if (messageTimer) clearInterval(messageTimer);
-  messageTimer = setInterval(loadMessages,5000);
+function showBirth() {
+  showPage("birthPage");
 }
+
+function showSupport() {
+  showPage("supportPage");
+}
+
+
+/* GOOGLE LOGIN */
 
 async function googleLogin(response) {
+
   const status = document.getElementById("loginStatus");
+
   status.textContent = "Signing in...";
 
   try {
+
     const result = await api("/api/google-login", {
-      method:"POST",
-      body:JSON.stringify({credential:response.credential})
+      method: "POST",
+      body: JSON.stringify({
+        credential: response.credential
+      })
     });
-    currentUser = result.user || result;
+
+    currentUser = {
+      name: result.name,
+      email: result.email
+    };
+
     await loadProfile();
+
     showBirth();
+
   } catch(error) {
+
     status.textContent = error.message;
+
   }
 }
 
+
+/* LOAD PROFILE */
+
 async function loadProfile() {
+
   const result = await api("/api/profile");
-  const profile = result.profile || result;
 
   document.getElementById("googleName").textContent =
     "Name: " + (currentUser?.name || result.name || "");
@@ -533,113 +647,214 @@ async function loadProfile() {
     "Email: " + (currentUser?.email || result.email || "");
 
   document.getElementById("birthDate").value =
-    profile.date_of_birth || "";
+    result.birthDate || "";
+
   document.getElementById("birthTime").value =
-    profile.time_of_birth || "";
+    result.birthTime || "";
+
   document.getElementById("birthPlace").value =
-    profile.place_of_birth || "";
+    result.birthPlace || "";
 }
 
-document.getElementById("birthForm").addEventListener("submit",
-async event => {
-  event.preventDefault();
-  const status = document.getElementById("birthStatus");
-  status.textContent = "Saving...";
 
-  try {
-    await api("/api/profile", {
-      method:"POST",
-      body:JSON.stringify({
-        date_of_birth:document.getElementById("birthDate").value,
-        time_of_birth:document.getElementById("birthTime").value,
-        place_of_birth:document.getElementById("birthPlace").value
-      })
-    });
-    status.textContent = "Details saved.";
-    await showMessages();
-  } catch(error) {
-    status.textContent = error.message;
+/* SAVE BIRTH DETAILS */
+
+document.getElementById("birthForm").addEventListener(
+  "submit",
+  async event => {
+
+    event.preventDefault();
+
+    const status = document.getElementById("birthStatus");
+
+    status.textContent = "Saving...";
+
+    try {
+
+      await api("/api/profile", {
+        method: "POST",
+        body: JSON.stringify({
+
+          birthDate:
+            document.getElementById("birthDate").value,
+
+          birthTime:
+            document.getElementById("birthTime").value,
+
+          birthPlace:
+            document.getElementById("birthPlace").value
+
+        })
+      });
+
+      status.textContent = "Details saved.";
+
+      await showMessages();
+
+    } catch(error) {
+
+      status.textContent = error.message;
+
+    }
   }
-});
+);
+
+
+/* SHOW MESSAGES */
+
+async function showMessages() {
+
+  showPage("messagesPage");
+
+  await loadMessages();
+
+  if (messageTimer) {
+    clearInterval(messageTimer);
+  }
+
+  messageTimer = setInterval(loadMessages, 10000);
+}
+
+
+/* LOAD MESSAGES */
 
 async function loadMessages() {
+
   try {
+
     const result = await api("/api/messages");
+
     const list = document.getElementById("messageList");
+
     list.innerHTML = "";
 
     (result.messages || []).forEach(message => {
+
       const item = document.createElement("div");
+
       const mine = message.sender === "user";
+
       item.className = "message" + (mine ? " mine" : "");
 
       const sender = document.createElement("small");
+
       sender.textContent = mine ? "You" : "Glow Astro";
 
       const body = document.createElement("div");
-      body.textContent = message.message || message.content || "";
 
-      item.append(sender,body);
+      body.textContent =
+        message.message || message.content || "";
+
+      item.append(sender, body);
+
       list.appendChild(item);
+
     });
 
     list.scrollTop = list.scrollHeight;
+
+    document.getElementById("messageStatus").textContent = "";
+
   } catch(error) {
-    document.getElementById("messageStatus").textContent = error.message;
+
+    document.getElementById("messageStatus").textContent =
+      error.message;
+
   }
 }
 
+
+/* SEND MESSAGE */
+
 async function sendMessage() {
+
   const input = document.getElementById("messageInput");
+
   const message = input.value.trim();
+
   if (!message) return;
 
   try {
+
     await api("/api/messages", {
-      method:"POST",
-      body:JSON.stringify({message})
+      method: "POST",
+      body: JSON.stringify({ message })
     });
+
     input.value = "";
+
     document.getElementById("messageStatus").textContent = "";
+
     await loadMessages();
+
   } catch(error) {
-    document.getElementById("messageStatus").textContent = error.message;
+
+    document.getElementById("messageStatus").textContent =
+      error.message;
+
   }
 }
 
+
+/* LOGOUT */
+
 async function logout() {
-  if (messageTimer) clearInterval(messageTimer);
+
+  if (messageTimer) {
+    clearInterval(messageTimer);
+    messageTimer = null;
+  }
 
   try {
-    await api("/api/logout",{method:"POST"});
+
+    await api("/api/logout", {
+      method: "POST"
+    });
+
   } catch(error) {
+
     console.error(error);
+
   }
 
   currentUser = null;
-  csrfToken = "";
+
   showPage("loginPage");
 }
 
+
+/* INITIALIZE GOOGLE BUTTON */
+
 window.addEventListener("load", () => {
+
   if (window.google?.accounts?.id) {
+
     google.accounts.id.initialize({
-      client_id:GOOGLE_CLIENT_ID,
-      callback:googleLogin
+
+      client_id: GOOGLE_CLIENT_ID,
+
+      callback: googleLogin
+
     });
 
     google.accounts.id.renderButton(
+
       document.getElementById("googleButton"),
+
       {
-        theme:"filled_black",
-        size:"large",
-        shape:"pill",
-        text:"continue_with",
-        width:280
+        theme: "filled_black",
+        size: "large",
+        shape: "pill",
+        text: "continue_with",
+        width: 280
       }
+
     );
+
   }
+
 });
+
 </script>
 </body>
 </html>
