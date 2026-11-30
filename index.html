@@ -3,8 +3,9 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Glow Astro | Moonlight Astrology</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Glow Astro</title>
 
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 
@@ -12,365 +13,376 @@
 
 <style>
 :root {
-  --gold:#f5d18a;
-  --gold2:#b98743;
-  --dark:#090714;
-  --panel:#19132b;
-  --muted:#c1b4d6;
+  --gold: #f5d99c;
+  --gold-dark: #c49b59;
+  --navy: #06152b;
+  --panel: rgba(5, 17, 38, .86);
+  --border: rgba(245, 217, 156, .5);
+  --muted: #d5deee;
 }
 
 * {
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 body {
-  background:
-    radial-gradient(ellipse at 50% 0%,#513078 0%,transparent 40%),
-    radial-gradient(ellipse at 0% 80%,#251342 0%,transparent 40%),
-    #090714;
-  color:white;
-  font-family:Inter,Arial,sans-serif;
-  min-height:100vh;
+  min-height: 100vh;
+  color: white;
+  font-family: Inter, Arial, sans-serif;
+
+  background-image:
+    linear-gradient(rgba(3, 12, 30, .30), rgba(3, 12, 30, .62)),
+    url("moonlight-lake.png");
+
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
 }
 
-button,input {
-  font:inherit;
+button, input, textarea {
+  font: inherit;
 }
 
 button {
-  cursor:pointer;
+  cursor: pointer;
 }
 
 .hidden {
-  display:none!important;
+  display: none !important;
 }
+
+/* MAIN CONTAINER */
 
 .container {
-  width:min(1000px,92%);
-  margin:auto;
-  padding:20px 0 45px;
+  width: min(900px, 92%);
+  margin: auto;
+  padding: 25px 0 40px;
 }
+
+/* BRAND */
 
 .brand {
-  text-align:center;
-  padding:32px 10px;
-}
-
-.brand .moon {
-  font-size:55px;
-  color:var(--gold);
-  text-shadow:0 0 30px #f3c875;
+  text-align: center;
+  padding: 30px 10px;
 }
 
 .brand h1 {
-  font-family:Cinzel,serif;
-  font-size:clamp(32px,7vw,53px);
-  letter-spacing:5px;
-  color:var(--gold);
-  text-shadow:0 0 25px #d9a8ff88;
-  margin:12px 0;
+  font-family: Cinzel, serif;
+  font-size: clamp(36px, 7vw, 56px);
+  letter-spacing: 5px;
+  color: var(--gold);
+  text-shadow: 0 0 25px #ffe7ae99;
 }
 
 .brand p {
-  color:#d2c1e7;
-  letter-spacing:3px;
-  font-size:11px;
+  margin-top: 10px;
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #e5eafa;
 }
 
+/* GLASS CARDS */
+
 .card {
-  background:linear-gradient(145deg,#211832f5,#110d20f5);
-  border:1px solid #75549b;
-  border-radius:22px;
-  padding:25px;
-  margin:20px 0;
-  box-shadow:0 12px 40px #0006,0 0 25px #a56de522;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 26px;
+  margin: 20px 0;
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  box-shadow: 0 15px 45px #0008;
 }
 
 h2 {
-  font-family:Cinzel,serif;
-  color:var(--gold);
-  font-size:23px;
-  margin-bottom:15px;
+  color: var(--gold);
+  font-family: Cinzel, serif;
+  font-size: 23px;
+  margin-bottom: 15px;
 }
 
 .muted {
-  color:var(--muted);
-  font-size:14px;
-  line-height:1.8;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
 }
 
+/* HERO */
+
+.hero {
+  text-align: center;
+  padding: 25px 10px;
+}
+
+.hero h2 {
+  font-size: 27px;
+  text-shadow: 0 0 15px #fff5;
+}
+
+.hero p {
+  color: #e1eafa;
+  font-size: 14px;
+}
+
+/* BUTTONS */
+
 .gold-button {
-  width:100%;
-  padding:15px;
-  margin-top:15px;
-  border:1px solid #f5d99d;
-  border-radius:12px;
-  background:linear-gradient(110deg,#f5dca6,#b98743);
-  color:#21152c;
-  font-weight:700;
-  transition:.25s;
+  width: 100%;
+  padding: 15px;
+  margin-top: 17px;
+  border: 1px solid #ffedc5;
+  border-radius: 12px;
+  background: linear-gradient(110deg, #ffedc5, #d4ad6b);
+  color: #17233a;
+  font-weight: 700;
+  transition: .25s;
 }
 
 .gold-button:hover {
-  transform:translateY(-2px);
-  box-shadow:0 0 22px #f5d18a66;
+  transform: translateY(-2px);
+  box-shadow: 0 0 22px #f5d99c66;
 }
 
-input {
-  width:100%;
-  padding:14px;
-  margin:10px 0 18px;
-  border:1px solid #6d4b91;
-  border-radius:11px;
-  background:#0d0918;
-  color:white;
-  outline:none;
-}
+/* GOOGLE LOGIN */
 
-input:focus {
-  border-color:var(--gold);
-  box-shadow:0 0 12px #c99aff44;
-}
-
-label {
-  color:#e8d9f7;
-  font-size:13px;
-}
-
-.topbar {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:12px 0;
-}
-
-.topbar strong {
-  font-family:Cinzel,serif;
-  color:var(--gold);
-  letter-spacing:2px;
-}
-
-.menu-wrap {
-  position:relative;
-}
-
-.menu-button {
-  color:white;
-  background:#291d3e;
-  border:1px solid #7956a1;
-  border-radius:12px;
-  padding:7px 15px;
-  font-size:24px;
-}
-
-.menu {
-  position:absolute;
-  right:0;
-  top:48px;
-  width:180px;
-  z-index:10;
-  background:#21172f;
-  border:1px solid #8060a5;
-  border-radius:13px;
-  overflow:hidden;
-  box-shadow:0 10px 30px #0009;
-}
-
-.menu button {
-  display:block;
-  width:100%;
-  padding:14px;
-  color:white;
-  background:transparent;
-  border:0;
-  text-align:left;
-}
-
-.menu button:hover {
-  background:#493264;
-}
-
-.moon-hero {
-  min-height:300px;
-  position:relative;
-  overflow:hidden;
-  border-radius:22px;
-  border:1px solid #8061a2;
-  margin:20px 0;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  padding:30px;
-  background:
-    radial-gradient(circle at 50% 25%,#8d58c5 0%,transparent 32%),
-    linear-gradient(180deg,#17102f,#080b20 75%,#10152b);
-}
-
-.moon-hero:before {
-  content:"";
-  position:absolute;
-  width:160px;
-  height:160px;
-  border-radius:50%;
-  background:#ffe7a7;
-  top:25px;
-  left:calc(50% - 80px);
-  box-shadow:0 0 25px #ffda8c,0 0 70px #f4b85a,0 0 120px #ad70ed;
-}
-
-.moon-hero:after {
-  content:"";
-  position:absolute;
-  width:150px;
-  height:150px;
-  border-radius:50%;
-  background:#24143f;
-  top:9px;
-  left:calc(50% - 48px);
-}
-
-.hero-content {
-  position:relative;
-  z-index:2;
-  margin-top:150px;
-}
-
-.hero-content h2 {
-  font-size:27px;
-  text-shadow:0 0 20px #c18cff;
-}
-
-.hero-content p {
-  color:#e4d7f2;
-}
-
-.hero-stars {
-  position:absolute;
-  inset:0;
-  color:#fff0bd;
-  letter-spacing:18px;
-  line-height:3.5;
-  opacity:.7;
-  font-size:12px;
-  pointer-events:none;
-}
-
-.account {
-  border-left:3px solid var(--gold);
-  padding-left:15px;
-  line-height:2;
-}
-
-.youtube {
-  display:flex;
-  gap:18px;
-  align-items:center;
-  text-decoration:none;
-  color:white;
-  padding:10px;
-  border-radius:14px;
-}
-
-.youtube:hover {
-  background:#ffffff0c;
-}
-
-.youtube img {
-  width:90px;
-  height:90px;
-  border-radius:17px;
-  object-fit:cover;
-  border:2px solid var(--gold2);
-}
-
-.youtube strong {
-  color:var(--gold);
-  font-size:18px;
-}
-
-.youtube small {
-  display:block;
-  color:#ffaaaa;
-  margin-top:8px;
-}
-
-.message-list {
-  height:320px;
-  overflow-y:auto;
-  background:#0d0917;
-  border:1px solid #574071;
-  border-radius:13px;
-  padding:12px;
-  margin:15px 0;
-}
-
-.message {
-  max-width:85%;
-  background:#302044;
-  border-radius:13px;
-  padding:12px;
-  margin:10px 0;
-  overflow-wrap:anywhere;
-}
-
-.message.mine {
-  margin-left:auto;
-  background:#67478d;
-}
-
-.message small {
-  display:block;
-  color:var(--gold);
-  margin-bottom:6px;
-}
-
-.send-row {
-  display:flex;
-  gap:10px;
-}
-
-.send-row input {
-  margin:0;
-}
-
-.send-row button {
-  width:100px;
-  margin:0;
+.google-area {
+  display: flex;
+  justify-content: center;
+  margin-top: 25px;
+  min-height: 45px;
 }
 
 .status {
-  color:var(--gold);
-  font-size:13px;
-  margin-top:12px;
-  min-height:20px;
+  color: var(--gold);
+  font-size: 13px;
+  margin-top: 14px;
+  min-height: 20px;
+  line-height: 1.5;
+}
+
+/* FORM */
+
+label {
+  display: block;
+  color: var(--gold);
+  font-size: 13px;
+  margin: 17px 0 8px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 14px;
+  border-radius: 11px;
+  border: 1px solid #7184a3;
+  background: rgba(3, 14, 32, .9);
+  color: white;
+  outline: none;
+}
+
+input:focus, textarea:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 12px #f5d99c44;
+}
+
+input::placeholder, textarea::placeholder {
+  color: #aab8ce;
+}
+
+/* TOP NAVIGATION */
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0 20px;
+}
+
+.topbar strong {
+  color: var(--gold);
+  font-family: Cinzel, serif;
+  letter-spacing: 2px;
+}
+
+.menu-wrap {
+  position: relative;
+}
+
+.menu-button {
+  padding: 8px 15px;
+  background: rgba(8, 28, 53, .9);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: white;
+  font-size: 23px;
+}
+
+.menu {
+  position: absolute;
+  top: 48px;
+  right: 0;
+  z-index: 10;
+  width: 180px;
+  background: #0b1d37;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px #0009;
+}
+
+.menu button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 14px;
+  color: white;
+  background: transparent;
+  border: none;
+}
+
+.menu button:hover {
+  background: #254366;
+}
+
+/* ACCOUNT */
+
+.account-info {
+  padding-left: 14px;
+  border-left: 3px solid var(--gold);
+  line-height: 2;
+  overflow-wrap: anywhere;
+}
+
+/* WHATSAPP STYLE CHAT */
+
+.chat-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.chat-header {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 17px;
+  background: rgba(7, 30, 54, .97);
+  border-bottom: 1px solid var(--border);
+}
+
+.chat-avatar {
+  height: 46px;
+  width: 46px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #ffe8b6, #b78b4b);
+  color: #10213b;
+  font-size: 23px;
+}
+
+.chat-header strong {
+  display: block;
+  color: var(--gold);
+}
+
+.chat-header small {
+  color: #c4d4e8;
+  font-size: 12px;
+}
+
+.chat-area {
+  height: 430px;
+  overflow-y: auto;
+  padding: 18px;
+  background: rgba(3, 14, 30, .68);
+}
+
+.chat-date {
+  text-align: center;
+  color: #e4e9f2;
+  font-size: 11px;
+  margin: 5px 0 20px;
+}
+
+.bubble {
+  width: fit-content;
+  max-width: 85%;
+  padding: 13px 15px 8px;
+  margin: 13px 0;
+  border-radius: 15px;
+  font-size: 14px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.bubble.mine {
+  margin-left: auto;
+  background: #315d65;
+  border-top-right-radius: 4px;
+}
+
+.bubble.theirs {
+  margin-right: auto;
+  background: #263e5d;
+  border-top-left-radius: 4px;
+}
+
+.bubble time {
+  display: block;
+  font-size: 10px;
+  color: #d9e7e7;
+  text-align: right;
+  margin-top: 5px;
+}
+
+.chat-compose {
+  display: flex;
+  gap: 10px;
+  align-items: end;
+  padding: 13px;
+  background: rgba(7, 27, 49, .98);
+  border-top: 1px solid var(--border);
+}
+
+.chat-compose textarea {
+  min-height: 48px;
+  max-height: 120px;
+  resize: vertical;
+}
+
+.send-button {
+  width: 53px;
+  height: 48px;
+  flex: 0 0 53px;
+  border: none;
+  border-radius: 12px;
+  background: var(--gold);
+  color: #12233c;
+  font-size: 21px;
+  font-weight: bold;
 }
 
 .footer {
-  text-align:center;
-  color:#9583aa;
-  padding:25px 0;
-  font-size:12px;
+  text-align: center;
+  color: #d8e0ed;
+  font-size: 12px;
+  padding: 25px 0;
 }
 
-@media(max-width:550px) {
+@media(max-width: 550px) {
   .card {
-    padding:19px;
+    padding: 19px;
   }
 
-  .brand {
-    padding:20px 5px;
+  .chat-area {
+    height: 390px;
   }
 
-  .moon-hero {
-    min-height:280px;
-  }
-
-  .youtube img {
-    width:72px;
-    height:72px;
+  .brand h1 {
+    letter-spacing: 3px;
   }
 }
 </style>
@@ -378,249 +390,237 @@ label {
 
 <body>
 
-<div class="container">
+<main class="container">
 
-<!-- LOGIN PAGE -->
+<!-- =================================
+     PAGE 1: LOGIN
+================================== -->
 
 <section id="loginPage">
 
   <header class="brand">
-    <div class="moon">☾ ✦</div>
     <h1>GLOW ASTRO</h1>
     <p>DISCOVER YOUR COSMIC JOURNEY</p>
   </header>
 
-  <div class="moon-hero">
-    <div class="hero-stars">✦　✧　✦　✧　✦　✧　✦</div>
-
-    <div class="hero-content">
-      <h2>Under the Moonlight</h2>
-      <p>Explore the beauty of your cosmic universe.</p>
-    </div>
+  <div class="hero">
+    <h2>Welcome Under the Moonlight</h2>
+    <p>Discover your cosmic journey beneath the stars.</p>
   </div>
 
   <div class="card">
     <h2>Welcome to Glow Astro</h2>
 
     <p class="muted">
-      Continue with Google to begin your journey.
+      Sign in with Google to continue your journey.
     </p>
 
-    <div id="googleButton" style="margin-top:25px"></div>
+    <div id="googleButton" class="google-area"></div>
 
     <p id="loginStatus" class="status"></p>
   </div>
 
-</section>
-
-
-<!-- BIRTH DETAILS PAGE -->
-
-<section id="birthPage" class="hidden">
-
-  <div class="topbar">
-    <strong>☾ GLOW ASTRO</strong>
-
-    <div class="menu-wrap">
-      <button class="menu-button" onclick="toggleMenu()">⋮</button>
-
-      <div id="menu" class="menu hidden">
-        <button onclick="showMessages()">✉ Messages</button>
-        <button onclick="showSupport()">✧ Support</button>
-        <button onclick="logout()">↪ Logout</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="moon-hero">
-    <div class="hero-stars">✦　✧　✦　✧　✦　✧　✦</div>
-
-    <div class="hero-content">
-      <h2>Your Cosmic Universe</h2>
-      <p>A little moonlight, a universe of possibilities.</p>
-    </div>
-  </div>
-
-  <div class="card">
-    <h2>Your Account</h2>
-
-    <div class="account">
-      <p id="googleName" class="muted"></p>
-      <p id="googleEmail" class="muted"></p>
-    </div>
-  </div>
-
-  <div class="card">
-    <h2>✧ Birth Details</h2>
-
-    <p class="muted">
-      Enter your birth information.
-    </p>
-
-    <form id="birthForm">
-
-      <label>Date of Birth</label>
-      <input type="date" id="birthDate" required>
-
-      <label>Time of Birth</label>
-      <input type="time" id="birthTime" required>
-
-      <label>Place of Birth</label>
-      <input
-        type="text"
-        id="birthPlace"
-        placeholder="Enter your birth city"
-        maxlength="150"
-        required
-      >
-
-      <button class="gold-button" type="submit">
-        Save & Continue ✦
-      </button>
-
-    </form>
-
-    <p id="birthStatus" class="status"></p>
-  </div>
-
-  <div class="card">
-    <h2>Our YouTube Channel</h2>
-
-    <a
-      class="youtube"
-      href="https://www.youtube.com/@GlowAstro9"
-      target="_blank"
-      rel="noopener"
-    >
-
-      <img src="glow-astro.png" alt="Glow Astro">
-
-      <div>
-        <strong>Glow Astro</strong>
-        <p class="muted">@GlowAstro9</p>
-        <small>▶ Visit YouTube Channel</small>
-      </div>
-
-    </a>
-  </div>
-
   <footer class="footer">
-    ☾ Made with love by Glow Astro ✦
+    ☾ GLOW ASTRO ✦
   </footer>
 
 </section>
 
 
-<!-- MESSAGES PAGE -->
+<!-- =================================
+     PAGE 2: BIRTH DETAILS
+================================== -->
+
+<section id="birthPage" class="hidden">
+
+  <div class="topbar">
+
+    <strong>☾ GLOW ASTRO</strong>
+
+    <div class="menu-wrap">
+      <button class="menu-button" onclick="toggleMenu('menu')">⋮</button>
+
+      <div id="menu" class="menu hidden">
+        <button onclick="showBirth()">Birth Details</button>
+        <button onclick="showMessages()">Messages</button>
+        <button onclick="logout()">Logout</button>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="hero">
+    <h2>Birth Details</h2>
+    <p>Enter the person's birth information.</p>
+  </div>
+
+  <div class="card">
+
+    <h2>✦ Birth Data</h2>
+
+    <form id="birthForm">
+
+      <label>Person's Name</label>
+      <input
+        type="text"
+        id="personName"
+        placeholder="Enter person's name"
+        maxlength="100"
+        required
+      >
+
+      <label>Date of Birth</label>
+      <input
+        type="date"
+        id="birthDate"
+        required
+      >
+
+      <label>Time of Birth</label>
+      <input
+        type="time"
+        id="birthTime"
+        required
+      >
+
+      <label>Place of Birth</label>
+      <input
+        type="text"
+        id="birthPlace"
+        placeholder="Enter birth city"
+        maxlength="150"
+        required
+      >
+
+      <button class="gold-button" type="submit">
+        Save Birth Details ✦
+      </button>
+
+    </form>
+
+    <p id="birthStatus" class="status"></p>
+
+  </div>
+
+  <div class="card">
+    <h2>Your Google Account</h2>
+
+    <div class="account-info">
+      <p id="googleName" class="muted"></p>
+      <p id="googleEmail" class="muted"></p>
+    </div>
+  </div>
+
+  <footer class="footer">
+    Made under the Moonlight ☾
+  </footer>
+
+</section>
+
+
+<!-- =================================
+     PAGE 3: MESSAGES
+================================== -->
 
 <section id="messagesPage" class="hidden">
 
   <div class="topbar">
+
     <strong>☾ GLOW ASTRO</strong>
 
     <div class="menu-wrap">
-      <button class="menu-button" onclick="toggleMenu()">⋮</button>
+      <button class="menu-button" onclick="toggleMenu('menuMessages')">⋮</button>
 
       <div id="menuMessages" class="menu hidden">
-        <button onclick="showMessages()">✉ Messages</button>
-        <button onclick="showSupport()">✧ Support</button>
-        <button onclick="logout()">↪ Logout</button>
+        <button onclick="showBirth()">Birth Details</button>
+        <button onclick="showMessages()">Messages</button>
+        <button onclick="logout()">Logout</button>
       </div>
     </div>
+
   </div>
 
-  <div class="card">
-
+  <div class="hero">
     <h2>Messages</h2>
+    <p>Chat with the Glow Astro team.</p>
+  </div>
 
-    <p class="muted">
-      Connect with the Glow Astro team.
-    </p>
+  <div class="card chat-card">
 
-    <div id="messageList" class="message-list"></div>
+    <div class="chat-header">
 
-    <div class="send-row">
+      <div class="chat-avatar">☾</div>
 
-      <input
+      <div>
+        <strong>Glow Astro Support</strong>
+        <small>Messages</small>
+      </div>
+
+    </div>
+
+    <div id="messageList" class="chat-area">
+
+      <div class="chat-date">
+        Your Glow Astro conversation
+      </div>
+
+    </div>
+
+    <div class="chat-compose">
+
+      <textarea
         id="messageInput"
-        placeholder="Write a message..."
+        rows="1"
         maxlength="2000"
-      >
+        placeholder="Type a message..."
+      ></textarea>
 
-      <button class="gold-button" onclick="sendMessage()">
-        Send
+      <button
+        class="send-button"
+        onclick="sendMessage()"
+        aria-label="Send message"
+      >
+        ➤
       </button>
 
     </div>
 
-    <p id="messageStatus" class="status"></p>
-
-    <button class="gold-button" onclick="showBirth()">
-      Back
-    </button>
-
   </div>
+
+  <p id="messageStatus" class="status"></p>
+
+  <button class="gold-button" onclick="showBirth()">
+    Back to Birth Details
+  </button>
+
+  <footer class="footer">
+    Glow Astro Messages ☾
+  </footer>
 
 </section>
 
-
-<!-- SUPPORT PAGE -->
-
-<section id="supportPage" class="hidden">
-
-  <div class="topbar">
-    <strong>☾ GLOW ASTRO</strong>
-
-    <button class="menu-button" onclick="showBirth()">×</button>
-  </div>
-
-  <div class="card">
-
-    <h2>Support Center</h2>
-
-    <p class="muted">
-      Need assistance? Send a message to the Glow Astro team.
-    </p>
-
-    <button class="gold-button" onclick="showMessages()">
-      Contact Glow Astro
-    </button>
-
-    <button class="gold-button" onclick="showBirth()">
-      Back
-    </button>
-
-  </div>
-
-</section>
-
-</div>
+</main>
 
 
 <script>
 
-/* ==========================================
-   CONFIGURATION
-========================================== */
+/* =================================
+   BACKEND SETTINGS
+================================= */
 
 const API = "https://glow-astro-backend.onrender.com";
 
 const GOOGLE_CLIENT_ID =
 "538134647437-r8r2adskjm07m2gfd0c5pl3mgok8rsea.apps.googleusercontent.com";
 
-
-/* ==========================================
-   AUTHENTICATION STATE
-========================================== */
-
 let authToken = null;
 let currentUser = null;
 let messageTimer = null;
 
 
-/* ==========================================
+/* =================================
    API CONNECTION
-========================================== */
+================================= */
 
 async function api(path, options = {}) {
 
@@ -643,26 +643,20 @@ async function api(path, options = {}) {
       credentials: "omit"
     });
 
-  } catch(error) {
+  } catch (error) {
 
     throw new Error(
-      "Cannot connect to Glow Astro backend. Check your backend URL, CORS settings and Render service."
+      "Cannot connect to Glow Astro backend. Check Render and CORS settings."
     );
 
   }
 
-  const text = await response.text();
-
   let data = {};
 
   try {
-
-    data = text ? JSON.parse(text) : {};
-
-  } catch(error) {
-
+    data = await response.json();
+  } catch (error) {
     throw new Error("Invalid server response.");
-
   }
 
   if (!response.ok) {
@@ -675,82 +669,76 @@ async function api(path, options = {}) {
     throw new Error(
       data.error || "Server error: " + response.status
     );
-
   }
 
   return data;
 }
 
 
-/* ==========================================
+/* =================================
    PAGE NAVIGATION
-========================================== */
+================================= */
 
-function showPage(id) {
+function showPage(pageId) {
 
   [
     "loginPage",
     "birthPage",
-    "messagesPage",
-    "supportPage"
-  ].forEach(page => {
+    "messagesPage"
+  ].forEach(id => {
 
-    document.getElementById(page).classList.add("hidden");
+    document.getElementById(id).classList.add("hidden");
 
   });
 
-  document.getElementById(id).classList.remove("hidden");
+  document.getElementById(pageId).classList.remove("hidden");
 
   closeMenus();
 
-  if (id !== "messagesPage" && messageTimer) {
+  if (pageId !== "messagesPage" && messageTimer) {
 
     clearInterval(messageTimer);
-
     messageTimer = null;
 
   }
 }
 
+function showBirth() {
+  showPage("birthPage");
+}
+
+async function showMessages() {
+
+  showPage("messagesPage");
+
+  await loadMessages();
+
+  if (messageTimer) {
+    clearInterval(messageTimer);
+  }
+
+  messageTimer = setInterval(loadMessages, 15000);
+}
 
 function closeMenus() {
 
   document.getElementById("menu").classList.add("hidden");
-
   document.getElementById("menuMessages").classList.add("hidden");
 
 }
 
+function toggleMenu(id) {
 
-function toggleMenu() {
+  const menu = document.getElementById(id);
 
-  const messagesVisible =
-    !document.getElementById("messagesPage").classList.contains("hidden");
-
-  document.getElementById(
-    messagesVisible ? "menuMessages" : "menu"
-  ).classList.toggle("hidden");
+  menu.classList.toggle("hidden");
 
 }
 
 
-function showBirth() {
-
-  showPage("birthPage");
-
-}
-
-
-function showSupport() {
-
-  showPage("supportPage");
-
-}
-
-
-/* ==========================================
+/* =================================
    GOOGLE LOGIN
-========================================== */
+================================= */
 
 async function googleLogin(response) {
 
@@ -771,26 +759,23 @@ async function googleLogin(response) {
     });
 
     if (!result.token) {
-
-      throw new Error("Authentication token was not received.");
-
+      throw new Error("Login token was not received.");
     }
 
     authToken = result.token;
 
     currentUser = {
-      name: result.name,
-      email: result.email
+      name: result.name || "",
+      email: result.email || ""
     };
 
     await loadProfile();
 
     showBirth();
 
-  } catch(error) {
+  } catch (error) {
 
     authToken = null;
-
     currentUser = null;
 
     status.textContent = error.message;
@@ -800,19 +785,22 @@ async function googleLogin(response) {
 }
 
 
-/* ==========================================
+/* =================================
    LOAD PROFILE
-========================================== */
+================================= */
 
 async function loadProfile() {
 
   const result = await api("/api/profile");
 
   document.getElementById("googleName").textContent =
-    "Name: " + (currentUser?.name || result.name || "");
+    "Google Name: " + (currentUser?.name || result.name || "");
 
   document.getElementById("googleEmail").textContent =
-    "Email: " + (currentUser?.email || result.email || "");
+    "Google Email: " + (currentUser?.email || result.email || "");
+
+  document.getElementById("personName").value =
+    result.personName || "";
 
   document.getElementById("birthDate").value =
     result.birthDate || "";
@@ -826,19 +814,19 @@ async function loadProfile() {
 }
 
 
-/* ==========================================
+/* =================================
    SAVE BIRTH DETAILS
-========================================== */
+================================= */
 
 document.getElementById("birthForm").addEventListener(
   "submit",
-  async event => {
+  async function(event) {
 
     event.preventDefault();
 
     const status = document.getElementById("birthStatus");
 
-    status.textContent = "Saving...";
+    status.textContent = "Saving birth details...";
 
     try {
 
@@ -848,6 +836,9 @@ document.getElementById("birthForm").addEventListener(
 
         body: JSON.stringify({
 
+          personName:
+            document.getElementById("personName").value.trim(),
+
           birthDate:
             document.getElementById("birthDate").value,
 
@@ -855,17 +846,16 @@ document.getElementById("birthForm").addEventListener(
             document.getElementById("birthTime").value,
 
           birthPlace:
-            document.getElementById("birthPlace").value
+            document.getElementById("birthPlace").value.trim()
 
         })
 
       });
 
-      status.textContent = "Birth details saved successfully.";
+      status.textContent =
+        "Birth details saved successfully.";
 
-      await showMessages();
-
-    } catch(error) {
+    } catch (error) {
 
       status.textContent = error.message;
 
@@ -875,28 +865,29 @@ document.getElementById("birthForm").addEventListener(
 );
 
 
-/* ==========================================
-   SHOW MESSAGES
-========================================== */
+/* =================================
+   MESSAGE TIME
+================================= */
 
-async function showMessages() {
+function formatTime(value) {
 
-  showPage("messagesPage");
+  if (!value) return "";
 
-  await loadMessages();
+  const date = new Date(value);
 
-  if (messageTimer) {
-    clearInterval(messageTimer);
-  }
+  if (Number.isNaN(date.getTime())) return "";
 
-  messageTimer = setInterval(loadMessages, 15000);
+  return date.toLocaleTimeString([], {
+    hour: "2-digit",
+    minute: "2-digit"
+  });
 
 }
 
 
-/* ==========================================
+/* =================================
    LOAD MESSAGES
-========================================== */
+================================= */
 
 async function loadMessages() {
 
@@ -906,28 +897,38 @@ async function loadMessages() {
 
     const list = document.getElementById("messageList");
 
-    list.innerHTML = "";
+    list.replaceChildren();
+
+    const heading = document.createElement("div");
+
+    heading.className = "chat-date";
+    heading.textContent = "Your Glow Astro conversation";
+
+    list.appendChild(heading);
 
     (result.messages || []).forEach(message => {
 
-      const item = document.createElement("div");
-
       const mine = message.sender === "user";
 
-      item.className = "message" + (mine ? " mine" : "");
+      const bubble = document.createElement("div");
 
-      const sender = document.createElement("small");
+      bubble.className =
+        "bubble " + (mine ? "mine" : "theirs");
 
-      sender.textContent = mine ? "You" : "Glow Astro";
+      const content = document.createElement("div");
 
-      const body = document.createElement("div");
+      content.textContent = message.message || "";
 
-      body.textContent =
-        message.message || "";
+      const time = document.createElement("time");
 
-      item.append(sender, body);
+      time.textContent = formatTime(
+        message.created_at || message.createdAt
+      );
 
-      list.appendChild(item);
+      bubble.appendChild(content);
+      bubble.appendChild(time);
+
+      list.appendChild(bubble);
 
     });
 
@@ -935,7 +936,7 @@ async function loadMessages() {
 
     document.getElementById("messageStatus").textContent = "";
 
-  } catch(error) {
+  } catch (error) {
 
     document.getElementById("messageStatus").textContent =
       error.message;
@@ -945,9 +946,9 @@ async function loadMessages() {
 }
 
 
-/* ==========================================
+/* =================================
    SEND MESSAGE
-========================================== */
+================================= */
 
 async function sendMessage() {
 
@@ -955,9 +956,9 @@ async function sendMessage() {
 
   const message = input.value.trim();
 
-  if (!message) {
-    return;
-  }
+  if (!message) return;
+
+  const status = document.getElementById("messageStatus");
 
   try {
 
@@ -973,32 +974,46 @@ async function sendMessage() {
 
     input.value = "";
 
-    document.getElementById("messageStatus").textContent = "";
+    status.textContent = "";
 
     await loadMessages();
 
-  } catch(error) {
+  } catch (error) {
 
-    document.getElementById("messageStatus").textContent =
-      error.message;
+    status.textContent = error.message;
 
   }
 
 }
 
 
-/* ==========================================
+/* ENTER TO SEND */
+
+document.getElementById("messageInput").addEventListener(
+  "keydown",
+  function(event) {
+
+    if (event.key === "Enter" && !event.shiftKey) {
+
+      event.preventDefault();
+
+      sendMessage();
+
+    }
+
+  }
+);
+
+
+/* =================================
    LOGOUT
-========================================== */
+================================= */
 
 async function logout() {
 
   if (messageTimer) {
-
     clearInterval(messageTimer);
-
     messageTimer = null;
-
   }
 
   try {
@@ -1007,27 +1022,26 @@ async function logout() {
       method: "POST"
     });
 
-  } catch(error) {
+  } catch (error) {
 
-    console.error("Logout request:", error.message);
+    console.log(error.message);
 
   }
 
   authToken = null;
-
   currentUser = null;
+
+  showPage("loginPage");
 
   document.getElementById("loginStatus").textContent =
     "You have logged out.";
 
-  showPage("loginPage");
-
 }
 
 
-/* ==========================================
-   GOOGLE BUTTON INITIALIZATION
-========================================== */
+/* =================================
+   GOOGLE BUTTON
+================================= */
 
 function initializeGoogle() {
 
@@ -1054,13 +1068,9 @@ function initializeGoogle() {
     {
 
       theme: "filled_black",
-
       size: "large",
-
       shape: "pill",
-
       text: "continue_with",
-
       width: 280
 
     }
