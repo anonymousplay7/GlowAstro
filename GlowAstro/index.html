@@ -3,61 +3,259 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Glow Astro - Your Cosmic Guide</title>
+<title>Glow Astro | Your Cosmic Guide</title>
 
 <script src="https://accounts.google.com/gsi/client" async defer></script>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#fbf8ed;color:#291e12;font-family:Poppins,sans-serif}
-header{padding:16px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;border-bottom:1px solid #dfd3b9}
-.brand{display:flex;align-items:center;gap:12px}
-.logo{width:52px;height:52px;border:1px solid #b18d4b;border-radius:50%;display:grid;place-items:center;color:#b18d4b;font-size:30px}
-.brand h2{font:700 34px 'Cormorant Garamond',serif}
-.brand small{font-size:10px;letter-spacing:3px}
-nav{display:flex;gap:20px;flex-wrap:wrap}
-nav a{color:#291e12;text-decoration:none;font-size:13px}
-.yt{padding:9px 13px;border:1px solid #bca77f;border-radius:9px;text-decoration:none;color:#291e12;font-size:13px}
-.hero{text-align:center;padding:48px 15px;background:radial-gradient(ellipse,#fffdf5,#f5ecd7);border-bottom:1px solid #dfd3b9}
-.hero h1{font:700 clamp(55px,9vw,82px) 'Cormorant Garamond',serif}
-.hero h3{font-size:13px;letter-spacing:6px;font-weight:400}
-.hero p{font:21px 'Cormorant Garamond',serif;margin-top:20px;line-height:1.5}
-.container{width:92%;max-width:950px;margin:30px auto}
-.card{background:#fffdf7;border:1px solid #dfd3b9;border-radius:14px;padding:25px;margin-bottom:22px}
-.heading{text-align:center;margin-bottom:22px}
-.heading h2{font:600 32px 'Cormorant Garamond',serif}
-.heading p{font-size:13px;color:#777;margin-top:6px}
-.google-area{text-align:center;padding:12px}
+:root {
+  --gold:#f7d477;
+  --gold2:#d9a83d;
+  --purple:#8c42df;
+  --dark:#080615;
+  --panel:#17102d;
+  --text:#fff4d8;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:Poppins,sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(circle at 15% 20%,#38206b 0,transparent 30%),
+    radial-gradient(circle at 85% 80%,#32105d 0,transparent 35%),
+    var(--dark);
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+header{
+  height:86px;
+  padding:12px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #b98b3e;
+  background:#080615eF;
+  position:relative;
+  z-index:5;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.logo{
+  width:49px;
+  height:49px;
+  border:2px solid var(--gold);
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  color:var(--gold);
+  font-size:29px;
+  box-shadow:0 0 17px #dba94380;
+}
+.brand-name{
+  font:700 25px Cinzel,serif;
+  color:var(--gold);
+}
+.brand small{
+  display:block;
+  font-size:9px;
+  letter-spacing:3px;
+}
+.youtube-icon{
+  width:43px;
+  height:31px;
+  border-radius:9px;
+  background:#ff1838;
+  color:white;
+  display:grid;
+  place-items:center;
+  text-decoration:none;
+  font-size:19px;
+}
+.menu-area{position:relative}
+.menu-button{
+  background:transparent;
+  color:var(--gold);
+  border:1px solid #b98b3e;
+  border-radius:50%;
+  width:43px;
+  height:43px;
+  font-size:24px;
+}
+.dropdown{
+  display:none;
+  position:absolute;
+  right:0;
+  top:52px;
+  width:175px;
+  background:#1b1231;
+  border:1px solid var(--gold2);
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:0 8px 30px #0009;
+}
+.dropdown.open{display:block}
+.dropdown button{
+  width:100%;
+  padding:14px;
+  text-align:left;
+  background:transparent;
+  color:white;
+  border:0;
+  border-bottom:1px solid #49345e;
+}
+.dropdown button:hover{background:#392052}
+.container{
+  width:92%;
+  max-width:760px;
+  margin:35px auto;
+}
+.page{display:none}
+.page.active{display:block}
+.card{
+  background:linear-gradient(145deg,#1c1434,#100b21);
+  border:1px solid #bd8e3e;
+  border-radius:20px;
+  padding:28px;
+  margin-bottom:22px;
+  box-shadow:0 0 25px #9c5bff24,0 0 12px #dcae4830;
+}
+h1,h2,h3{
+  font-family:Cinzel,serif;
+  color:var(--gold);
+}
+h1{font-size:clamp(36px,7vw,60px)}
+h2{text-align:center;font-size:27px}
+.subtitle{text-align:center;color:#d8c8ec}
+.hero{text-align:center;padding:30px 10px}
+.hero-symbol{
+  font-size:105px;
+  color:var(--gold);
+  text-shadow:0 0 30px #e8ae43;
+}
+.hero p{color:#d9c9ed}
+.gold-button{
+  display:block;
+  width:100%;
+  max-width:390px;
+  margin:22px auto 5px;
+  border:0;
+  border-radius:35px;
+  padding:16px;
+  font-weight:600;
+  color:#24152a;
+  background:linear-gradient(90deg,#fff0a8,#e2b64f);
+  box-shadow:0 0 25px #e7b94d70;
+}
+.google-area{display:flex;justify-content:center;margin:25px auto}
 #googleButton{display:flex;justify-content:center}
-#loginMessage,#formMessage,#issueMessage{font-size:13px;text-align:center;margin-top:15px}
-.user-info{display:none;background:#f5ecd7;padding:14px;border-radius:10px;margin-top:18px;overflow-wrap:anywhere}
-.user-info strong,.user-info span{display:block}
-.field{margin-top:17px}
-label{display:block;font-weight:600;font-size:14px;margin-bottom:7px}
-input,select,textarea{width:100%;padding:13px;border:1px solid #d1c9b8;border-radius:8px;background:white;font:14px Poppins;outline:none}
-input,select{height:48px}
-textarea{min-height:115px;resize:vertical}
-input:focus,select:focus,textarea:focus{border-color:#b18d4b}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
-.primary{width:100%;margin-top:25px;padding:15px;border:0;border-radius:30px;background:linear-gradient(90deg,#e7ca91,#d3ad64);font-size:16px;font-weight:600;color:#291e12}
-.secondary{width:100%;margin-top:12px;padding:13px;border:1px solid #b18d4b;border-radius:25px;background:transparent;color:#291e12}
+.field{margin:15px 0}
+label{display:block;margin-bottom:7px;font-size:13px;color:#f3dca6}
+input,select,textarea{
+  width:100%;
+  padding:13px;
+  color:white;
+  background:#0d0920;
+  border:1px solid #7956a2;
+  border-radius:10px;
+  outline:none;
+}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--gold);
+  box-shadow:0 0 9px #e6b94a55;
+}
+select option{background:#17102d}
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+.account-info{
+  background:#25183e;
+  border:1px solid #8e6baf;
+  border-radius:12px;
+  padding:15px;
+  margin:20px 0;
+  overflow-wrap:anywhere;
+}
+.account-info p{margin:5px 0}
+.youtube-card{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  padding:14px;
+  border:1px solid #b98b3e;
+  border-radius:14px;
+  text-decoration:none;
+  color:white;
+  background:#24183b;
+  margin-top:22px;
+}
+.youtube-card img{
+  width:75px;
+  height:75px;
+  object-fit:cover;
+  border-radius:12px;
+  border:1px solid var(--gold);
+}
+.youtube-card strong{color:var(--gold);font-family:Cinzel,serif}
+.youtube-card small{display:block;color:#d8c8ec;margin-top:5px}
+.chat-box{
+  min-height:280px;
+  max-height:420px;
+  overflow-y:auto;
+  padding:12px;
+  background:#0d0920;
+  border:1px solid #73528f;
+  border-radius:14px;
+}
+.message{
+  padding:12px 15px;
+  border-radius:14px;
+  margin:10px 0;
+  max-width:85%;
+  overflow-wrap:anywhere;
+}
+.message.user{
+  margin-left:auto;
+  background:#51308a;
+  color:white;
+}
+.message.admin{
+  margin-right:auto;
+  background:#33234c;
+  border:1px solid #9a7440;
+}
+.message strong{font-size:12px;color:var(--gold)}
+.message p{margin:6px 0 0}
+textarea{min-height:90px;resize:vertical}
+.status{
+  text-align:center;
+  font-size:13px;
+  color:#f2d88c;
+  margin-top:12px;
+}
 .hidden{display:none!important}
-.success{text-align:center;padding:25px 10px}
-.success .symbol{font-size:48px;color:#a98742}
-.success h2{font:600 34px 'Cormorant Garamond',serif;margin:10px}
-.about{padding:25px;background:#f7efdf;border:1px solid #dfd3b9;border-radius:14px}
-.about h2{font:600 32px 'Cormorant Garamond',serif;margin-bottom:10px}
-.about p{font-size:14px;line-height:1.8}
-.about a{display:inline-block;margin-top:15px;padding:10px 15px;border:1px solid #b18d4b;border-radius:9px;color:#291e12;text-decoration:none;font-size:13px}
-footer{text-align:center;padding:25px;background:#f5ecd7;border-top:1px solid #dfd3b9}
-footer p{font-size:12px;color:#777;margin-top:8px}
-@media(max-width:650px){
- header{justify-content:center}
- nav{justify-content:center;gap:13px}
- .grid{grid-template-columns:1fr}
- .card{padding:20px 15px}
- .hero h3{letter-spacing:4px}
+footer{
+  text-align:center;
+  padding:25px;
+  color:#bca8d1;
+  font-size:12px;
+}
+@media(max-width:550px){
+  header{padding:10px 4%;height:75px}
+  .brand-name{font-size:19px}
+  .logo{width:42px;height:42px}
+  .container{margin:20px auto}
+  .card{padding:20px 15px}
+  .grid{grid-template-columns:1fr}
+  .hero-symbol{font-size:80px}
 }
 </style>
 </head>
@@ -65,277 +263,414 @@ footer p{font-size:12px;color:#777;margin-top:8px}
 <body>
 
 <header>
- <div class="brand">
-  <div class="logo">✳</div>
-  <div>
-   <h2>Glow Astro</h2>
-   <small>YOUR COSMIC GUIDE</small>
+  <div class="brand">
+    <div class="logo">✧</div>
+    <div>
+      <div class="brand-name">Glow Astro</div>
+      <small>YOUR COSMIC GUIDE</small>
+    </div>
   </div>
- </div>
- <nav>
-  <a href="#home">Home</a>
-  <a href="#about">About</a>
-  <a href="#details">Services</a>
- </nav>
- <a class="yt" href="https://www.youtube.com/@GlowAstro9" target="_blank" rel="noopener">▶ YouTube</a>
-</header>
 
-<section class="hero" id="home">
- <h1>Glow Astro</h1>
- <h3>YOUR COSMIC GUIDE</h3>
- <p>Discover your path through the stars<br>with ancient wisdom and modern insights.</p>
-</section>
+  <a class="youtube-icon"
+     href="https://www.youtube.com/@GlowAstro9"
+     target="_blank" rel="noopener"
+     aria-label="Glow Astro YouTube">▶</a>
+
+  <!-- Menu appears only after Google login -->
+  <div class="menu-area hidden" id="menuArea">
+    <button class="menu-button" id="menuButton">⋮</button>
+    <div class="dropdown" id="dropdown">
+      <button data-page="messages">✉ Messages</button>
+      <button data-page="support">♧ Support</button>
+      <button id="logoutButton">↪ Logout</button>
+    </div>
+  </div>
+</header>
 
 <main class="container">
 
-<section class="card" id="loginSection">
- <div class="heading">
-  <h2>✧ Welcome to Glow Astro</h2>
-  <p>Continue with your Google account.</p>
- </div>
- <div class="google-area">
-  <div id="googleButton"></div>
-  <p id="loginMessage">Please sign in with Google to continue.</p>
- </div>
- <div class="user-info" id="userInfo">
-  <strong id="userName"></strong>
-  <span id="userEmail"></span>
- </div>
-</section>
+  <!-- PAGE 1: GOOGLE LOGIN -->
+  <section class="page active" id="loginPage">
+    <div class="card hero">
+      <div class="hero-symbol">☼</div>
+      <h1>Glow Astro</h1>
+      <p>Your Cosmic Guide</p>
+      <p>Continue your journey with Glow Astro.</p>
+      <div class="google-area">
+        <div id="googleButton"></div>
+      </div>
+      <p class="status" id="loginStatus">
+        Sign in with your Google account.
+      </p>
+    </div>
+  </section>
 
-<section class="card hidden" id="details">
- <div class="heading">
-  <h2>✧ Enter Your Birth Details</h2>
-  <p>Please fill in all the required information.</p>
- </div>
+  <!-- PAGE 2: BIRTH DETAILS -->
+  <section class="page" id="birthPage">
+    <div class="card">
+      <h2>✧ Birth Details ✧</h2>
+      <p class="subtitle">Enter your birth information</p>
 
- <form id="birthForm">
-  <div class="field">
-   <label>Name</label>
-   <input id="name" required>
-  </div>
+      <div class="account-info">
+        <p><strong>Name:</strong> <span id="accountName"></span></p>
+        <p><strong>Email:</strong> <span id="accountEmail"></span></p>
+      </div>
 
-  <div class="field">
-   <label>Gender</label>
-   <select id="gender" required>
-    <option value="">Select Gender</option>
-    <option>Male</option>
-    <option>Female</option>
-    <option>Other</option>
-    <option>Prefer not to say</option>
-   </select>
-  </div>
+      <form id="birthForm">
+        <div class="field">
+          <label>Gender</label>
+          <select id="gender" required>
+            <option value="">Select Gender</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+            <option>Prefer not to say</option>
+          </select>
+        </div>
 
-  <div class="field">
-   <label>Date of Birth</label>
-   <div class="grid">
-    <select id="day" required><option value="">Day</option></select>
-    <select id="month" required>
-     <option value="">Month</option>
-     <option value="01">January</option>
-     <option value="02">February</option>
-     <option value="03">March</option>
-     <option value="04">April</option>
-     <option value="05">May</option>
-     <option value="06">June</option>
-     <option value="07">July</option>
-     <option value="08">August</option>
-     <option value="09">September</option>
-     <option value="10">October</option>
-     <option value="11">November</option>
-     <option value="12">December</option>
-    </select>
-    <select id="year" required><option value="">Year</option></select>
-   </div>
-  </div>
+        <div class="field">
+          <label>Date of Birth</label>
+          <input id="birthDate" type="date" required>
+        </div>
 
-  <div class="field">
-   <label>Time of Birth</label>
-   <input type="time" id="time" required>
-  </div>
+        <div class="field">
+          <label>Time of Birth</label>
+          <input id="birthTime" type="time" required>
+        </div>
 
-  <div class="field">
-   <label>Place of Birth</label>
-   <div class="grid">
-    <select id="country" required>
-     <option value="">Country</option>
-    </select>
-    <input id="state" placeholder="State / Province / Region" required>
-    <input id="city" placeholder="City" required>
-   </div>
-  </div>
+        <div class="field">
+          <label>Country</label>
+          <input id="country" placeholder="Enter Country" required>
+        </div>
 
-  <button class="primary" type="submit">Submit Details</button>
-  <p id="formMessage" role="status"></p>
- </form>
-</section>
+        <div class="grid">
+          <div class="field">
+            <label>State / Province</label>
+            <input id="state" placeholder="Enter State" required>
+          </div>
+          <div class="field">
+            <label>City</label>
+            <input id="city" placeholder="Enter City" required>
+          </div>
+        </div>
 
-<section class="card hidden" id="confirmation">
- <div class="success">
-  <div class="symbol">✧</div>
-  <h2>Details Submitted!</h2>
-  <p>Your details have been received by this page.</p>
-  <p style="font-size:13px;color:#777;margin-top:10px">
-   Continue to submit your issue.
-  </p>
-  <button class="primary" id="continueIssue">Continue</button>
- </div>
-</section>
+        <label style="display:flex;gap:9px;align-items:flex-start">
+          <input type="checkbox" id="consent" required style="width:auto;margin-top:4px">
+          <span>I agree to the privacy policy and understand how my details are used.</span>
+        </label>
 
-<section class="card hidden" id="issueSection">
- <div class="heading">
-  <h2>✧ Submit Your Issue</h2>
-  <p>Tell us what you would like help understanding.</p>
- </div>
- <form id="issueForm">
-  <div class="field">
-   <label>Your Issue</label>
-   <textarea id="issue" placeholder="Write your question or issue here..." required maxlength="2000"></textarea>
-  </div>
-  <button class="primary" type="submit">Submit Issue</button>
-  <p id="issueMessage" role="status"></p>
- </form>
-</section>
+        <button class="gold-button" type="submit">Submit Details ✧</button>
+        <p class="status" id="birthStatus"></p>
+      </form>
+    </div>
 
-<section class="card hidden" id="messageSection">
- <div class="success">
-  <div class="symbol">✉</div>
-  <h2>Issue Submitted!</h2>
-  <p>Your issue form is ready for Admin connection.</p>
-  <p style="font-size:13px;color:#777;margin-top:10px">
-   Admin messaging will become available after the secure Admin backend is connected.
-  </p>
- </div>
-</section>
+    <!-- YouTube section replaces the Dashboard -->
+    <a class="youtube-card"
+       href="https://www.youtube.com/@GlowAstro9"
+       target="_blank" rel="noopener">
+      <img src="glow-astro.png" alt="Glow Astro channel image"
+           onerror="this.style.display='none'">
+      <span>
+        <strong>Glow Astro</strong>
+        <small>Visit our YouTube Channel ▶</small>
+      </span>
+    </a>
+  </section>
 
-<section class="about" id="about">
- <h2>About Glow Astro</h2>
- <p>
-  Glow Astro brings astrology and cosmic knowledge to you
-  in a simple and easy-to-understand way. Explore zodiac
-  insights, spiritual topics and helpful astrology videos.
- </p>
- <a href="https://www.youtube.com/@GlowAstro9" target="_blank" rel="noopener">
-  ▶ View Glow Astro on YouTube
- </a>
-</section>
+  <!-- PAGE 3: CHAT -->
+  <section class="page" id="messagesPage">
+    <div class="card">
+      <h2>✧ Messages ✧</h2>
+      <p class="subtitle">Glow Astro</p>
+
+      <div class="chat-box" id="messageList"></div>
+
+      <form id="messageForm">
+        <div class="field">
+          <textarea id="messageText"
+                    maxlength="2000"
+                    placeholder="Type your message..."
+                    required></textarea>
+        </div>
+        <button class="gold-button">Send Message ➤</button>
+      </form>
+      <p class="status" id="messageStatus"></p>
+      <button class="gold-button" type="button" id="refreshMessages">
+        Refresh Messages
+      </button>
+    </div>
+  </section>
+
+  <!-- SUPPORT PAGE -->
+  <section class="page" id="supportPage">
+    <div class="card">
+      <h2>✧ Support ✧</h2>
+      <p class="subtitle">Glow Astro Support</p>
+      <p style="text-align:center;line-height:1.8">
+        Need help? Send your question to Glow Astro through Messages.
+        Our Admin can reply in your conversation.
+      </p>
+      <button class="gold-button" id="supportMessageButton">
+        Open Messages
+      </button>
+    </div>
+  </section>
 
 </main>
 
 <footer>
- <h2 style="font:700 30px 'Cormorant Garamond',serif">✧ Glow Astro ✧</h2>
- <p>© 2026 Glow Astro. All rights reserved.</p>
- <p>Your Cosmic Guide</p>
+  ✧ Glow Astro — Your Cosmic Guide ✧
 </footer>
 
 <script>
-const CLIENT_ID =
+const API = window.location.origin;
+
+const GOOGLE_CLIENT_ID =
 "538134647437-r8r2adskjm07m2gfd0c5pl3mgok8rsea.apps.googleusercontent.com";
 
-let googleCredential = null;
+let csrfToken = "";
+let signedIn = false;
 
-const countries = [
-"Afghanistan","Albania","Algeria","Argentina","Australia",
-"Austria","Bangladesh","Belgium","Bhutan","Brazil","Canada",
-"China","Denmark","Egypt","Finland","France","Germany",
-"Greece","India","Indonesia","Iran","Iraq","Ireland","Israel",
-"Italy","Japan","Kenya","Malaysia","Maldives","Mexico",
-"Nepal","Netherlands","New Zealand","Nigeria","Norway",
-"Pakistan","Philippines","Poland","Portugal","Qatar",
-"Russia","Saudi Arabia","Singapore","South Africa",
-"South Korea","Spain","Sri Lanka","Sweden","Switzerland",
-"Thailand","Turkey","Ukraine","United Arab Emirates",
-"United Kingdom","United States","Vietnam"
-];
+const $ = id => document.getElementById(id);
 
-countries.sort().forEach(c=>{
- const o=document.createElement("option");
- o.value=c;
- o.textContent=c;
- document.getElementById("country").appendChild(o);
+function showPage(pageId) {
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
+  $(pageId).classList.add("active");
+  $("dropdown").classList.remove("open");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function showMenu() {
+  $("menuArea").classList.remove("hidden");
+}
+
+function hideMenu() {
+  $("menuArea").classList.add("hidden");
+}
+
+async function api(path, options = {}) {
+  const headers = {...(options.headers || {})};
+
+  if (options.body) {
+    headers["Content-Type"] = "application/json";
+  }
+
+  if (csrfToken) {
+    headers["X-CSRF-Token"] = csrfToken;
+  }
+
+  const response = await fetch(API + path, {
+    ...options,
+    headers,
+    credentials:"include"
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.error || "Something went wrong.");
+  }
+
+  return data;
+}
+
+// GOOGLE LOGIN
+async function googleLogin(response) {
+  $("loginStatus").textContent = "Verifying Google account...";
+
+  try {
+    const data = await api("/api/google-login", {
+      method:"POST",
+      body:JSON.stringify({
+        credential:response.credential
+      })
+    });
+
+    csrfToken = data.csrf;
+    signedIn = true;
+
+    $("accountName").textContent = data.name;
+    $("accountEmail").textContent = data.email;
+
+    showMenu();
+
+    if (data.has_profile) {
+      await openMessages();
+    } else {
+      showPage("birthPage");
+    }
+
+  } catch (error) {
+    $("loginStatus").textContent = error.message;
+  }
+}
+
+// BIRTH DETAILS
+$("birthForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const data = {
+    gender:$("gender").value,
+    birth_date:$("birthDate").value,
+    birth_time:$("birthTime").value,
+    country:$("country").value.trim(),
+    state:$("state").value.trim(),
+    city:$("city").value.trim()
+  };
+
+  $("birthStatus").textContent = "Saving your details...";
+
+  try {
+    await api("/api/profile", {
+      method:"POST",
+      body:JSON.stringify(data)
+    });
+
+    $("birthStatus").textContent = "Your details have been saved!";
+    await openMessages();
+
+  } catch(error) {
+    $("birthStatus").textContent = error.message;
+  }
 });
 
-for(let i=1;i<=31;i++){
- const o=document.createElement("option");
- o.value=String(i).padStart(2,"0");
- o.textContent=i;
- document.getElementById("day").appendChild(o);
+// MESSAGES
+async function openMessages() {
+  try {
+    const profile = await api("/api/profile");
+
+    if (!profile.profile) {
+      showPage("birthPage");
+      return;
+    }
+
+    showPage("messagesPage");
+    await loadMessages();
+
+  } catch(error) {
+    $("messageStatus").textContent = error.message;
+  }
 }
 
-for(let i=new Date().getFullYear();i>=1900;i--){
- const o=document.createElement("option");
- o.value=i;
- o.textContent=i;
- document.getElementById("year").appendChild(o);
+async function loadMessages() {
+  try {
+    const data = await api("/api/messages");
+    const box = $("messageList");
+
+    box.replaceChildren();
+
+    data.messages.forEach(message => {
+      const item = document.createElement("div");
+      item.className =
+        "message " + (message.sender === "admin" ? "admin" : "user");
+
+      const name = document.createElement("strong");
+      name.textContent =
+        message.sender === "admin" ? "Glow Astro" : "You";
+
+      const content = document.createElement("p");
+      content.textContent = message.message;
+
+      item.append(name,content);
+      box.appendChild(item);
+    });
+
+    box.scrollTop = box.scrollHeight;
+
+  } catch(error) {
+    $("messageStatus").textContent = error.message;
+  }
 }
 
-function handleGoogleLogin(response){
- // The credential must be verified by the server before
- // treating the account as authenticated.
- googleCredential=response.credential;
+$("messageForm").addEventListener("submit", async event => {
+  event.preventDefault();
 
- document.getElementById("loginMessage").textContent=
-  "Google sign-in response received. Secure server verification is still required.";
+  const field = $("messageText");
+  const message = field.value.trim();
 
- document.getElementById("details").classList.remove("hidden");
- document.getElementById("details").scrollIntoView({behavior:"smooth"});
-}
+  if (!message) return;
 
-function initializeGoogle(){
- if(!window.google?.accounts?.id){
-  setTimeout(initializeGoogle,300);
-  return;
- }
+  try {
+    await api("/api/messages", {
+      method:"POST",
+      body:JSON.stringify({message})
+    });
 
- google.accounts.id.initialize({
-  client_id:CLIENT_ID,
-  callback:handleGoogleLogin
- });
+    field.value = "";
+    $("messageStatus").textContent = "Message sent.";
+    await loadMessages();
 
- google.accounts.id.renderButton(
-  document.getElementById("googleButton"),
-  {theme:"outline",size:"large",shape:"pill",text:"continue_with",width:260}
- );
+  } catch(error) {
+    $("messageStatus").textContent = error.message;
+  }
+});
+
+$("refreshMessages").addEventListener("click",loadMessages);
+
+// THREE DOT MENU
+$("menuButton").addEventListener("click",() => {
+  $("dropdown").classList.toggle("open");
+});
+
+document.querySelectorAll(".dropdown button[data-page]")
+.forEach(button => {
+  button.addEventListener("click",() => {
+    if (!signedIn) return;
+
+    if (button.dataset.page === "messages") {
+      openMessages();
+    }
+
+    if (button.dataset.page === "support") {
+      showPage("supportPage");
+    }
+  });
+});
+
+$("supportMessageButton").addEventListener("click",openMessages);
+
+// LOGOUT
+$("logoutButton").addEventListener("click",async () => {
+  try {
+    await api("/api/logout",{method:"POST"});
+  } catch(error) {
+    console.error(error);
+  }
+
+  signedIn = false;
+  csrfToken = "";
+  hideMenu();
+  showPage("loginPage");
+  $("loginStatus").textContent = "Please sign in again.";
+});
+
+// GOOGLE BUTTON INITIALIZATION
+function initializeGoogle() {
+  if (!window.google?.accounts?.id) {
+    setTimeout(initializeGoogle,300);
+    return;
+  }
+
+  google.accounts.id.initialize({
+    client_id:GOOGLE_CLIENT_ID,
+    callback:googleLogin
+  });
+
+  google.accounts.id.renderButton(
+    $("googleButton"),
+    {
+      theme:"filled_black",
+      size:"large",
+      shape:"pill",
+      text:"continue_with",
+      width:280
+    }
+  );
 }
 
 window.addEventListener("load",initializeGoogle);
-
-document.getElementById("birthForm").addEventListener("submit",function(e){
- e.preventDefault();
-
- const day=document.getElementById("day").value;
- const month=document.getElementById("month").value;
- const year=document.getElementById("year").value;
- const date=new Date(`${year}-${month}-${day}T00:00:00`);
-
- if(date.getFullYear()!==Number(year) ||
-    date.getMonth()+1!==Number(month) ||
-    date.getDate()!==Number(day)){
-  document.getElementById("formMessage").textContent="Please enter a valid date.";
-  return;
- }
-
- document.getElementById("formMessage").textContent=
-  "Form completed. Secure backend saving is not connected yet.";
-
- document.getElementById("confirmation").classList.remove("hidden");
- document.getElementById("confirmation").scrollIntoView({behavior:"smooth"});
-});
-
-document.getElementById("continueIssue").addEventListener("click",function(){
- document.getElementById("issueSection").classList.remove("hidden");
- document.getElementById("issueSection").scrollIntoView({behavior:"smooth"});
-});
-
-document.getElementById("issueForm").addEventListener("submit",function(e){
- e.preventDefault();
-
- document.getElementById("issueMessage").textContent=
-  "Issue form completed. Secure Admin connection is not connected yet.";
-
- document.getElementById("messageSection").classList.remove("hidden");
- document.getElementById("messageSection").scrollIntoView({behavior:"smooth"});
-});
 </script>
 
 </body>
