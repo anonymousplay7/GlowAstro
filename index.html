@@ -9,534 +9,824 @@
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- color:white;
- background:
- linear-gradient(rgba(3,10,28,.72),rgba(3,10,28,.88)),
- url("moonlight-lake.png") center/cover fixed;
- min-height:100vh;
+:root {
+  --gold: #e9c982;
+  --blue: #142c50;
+  --panel: rgba(13, 29, 55, .88);
+  --text: #f5f1e8;
+  --muted: #aabbd3;
+  --border: rgba(233,201,130,.2);
 }
-button,input,select{font:inherit}
-button{cursor:pointer}
-.hidden{display:none!important}
 
-header{
- height:65px;padding:0 20px;
- display:flex;align-items:center;justify-content:space-between;
- background:rgba(5,13,35,.85);
- border-bottom:1px solid #ffffff22;
-}
-.logo{font-size:23px;font-weight:bold;color:#f4d58b}
-.menu{display:flex;gap:9px}
-.menu button{
- border:0;border-radius:9px;padding:11px 14px;
- color:white;background:#ffffff18;
-}
-.menu button.active{background:#b58b45}
-.menu button:hover{background:#b58b45}
+* { box-sizing: border-box; }
 
-main{height:calc(100vh - 65px);padding:15px}
-.page{
- height:100%;max-width:1250px;margin:auto;
- background:rgba(5,15,38,.83);
- border:1px solid #ffffff22;border-radius:16px;
- overflow:hidden;
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  color: var(--text);
+  background:
+    linear-gradient(rgba(4,13,30,.55),rgba(4,13,30,.86)),
+    url("moonlight-lake.png") center/cover fixed,
+    #07152c;
 }
-.heading{padding:18px 20px;border-bottom:1px solid #ffffff22}
-.heading h2{margin:0 0 6px}
-.heading p{margin:0;color:#c1c9dd;font-size:14px}
 
-.form{
- max-width:650px;margin:25px auto;padding:20px;
-}
-.form input,.form select{
- width:100%;padding:13px;margin:7px 0 13px;
- border:1px solid #ffffff30;border-radius:9px;
- background:#101e3a;color:white;outline:none;
-}
-label{font-size:13px;color:#d9dfef}
-.primary{
- background:#d5ad63;color:#171321;
- border:0;border-radius:9px;padding:12px 18px;
- font-weight:bold;
-}
-.danger{
- background:#a83f50;color:white;border:0;
- border-radius:8px;padding:9px 12px;
-}
-.cards{
- padding:20px;display:grid;
- grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
- gap:15px;overflow:auto;max-height:calc(100% - 85px);
-}
-.profile-card{
- padding:18px;background:#182747;
- border:1px solid #ffffff20;border-radius:13px;
- cursor:pointer;
-}
-.profile-card:hover{border-color:#e5bd70}
-.profile-card h3{margin:0 0 8px;color:#f4d58b}
-.profile-card p{font-size:13px;color:#c6d0e5}
-.card-actions{display:flex;gap:8px;align-items:center}
-.card-actions button{margin-top:8px}
+button, input, select, textarea { font: inherit; }
 
-.chat-page{
- display:flex;flex-direction:column;height:100%;
+button {
+  cursor: pointer;
+  border: 0;
+  border-radius: 12px;
+  padding: 12px 17px;
+  font-weight: bold;
 }
-.chat-top{
- padding:13px 16px;background:#132441;
- display:flex;align-items:center;gap:12px;
- border-bottom:1px solid #ffffff20;
+
+button:disabled { opacity: .5; cursor: not-allowed; }
+
+.gold {
+  color: #17243b;
+  background: linear-gradient(135deg,#f4dfa9,#c99d4e);
 }
-.chat-top button{
- border:0;background:#ffffff20;color:white;
- padding:9px 12px;border-radius:8px;
+
+.secondary {
+  color: var(--text);
+  background: #203b60;
+  border: 1px solid var(--border);
 }
-.chat-top h3{margin:0}
-.chat-top small{color:#c3cee2}
-.chat-body{
- flex:1;overflow-y:auto;padding:20px;
- display:flex;flex-direction:column;gap:12px;
+
+.danger { background: #7b3545; color: white; }
+
+header {
+  padding: 17px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: rgba(5,16,36,.85);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  backdrop-filter: blur(15px);
 }
-.bubble{
- max-width:min(75%,650px);
- padding:11px 14px;border-radius:14px;
- overflow-wrap:anywhere;
+
+.logo {
+  font-size: 21px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: var(--gold);
 }
-.mine{
- align-self:flex-end;background:#176b58;
- border-bottom-right-radius:4px;
+
+.container {
+  width: min(1100px,94%);
+  margin: 28px auto;
 }
-.theirs{
- align-self:flex-start;background:#293956;
- border-bottom-left-radius:4px;
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 22px;
+  box-shadow: 0 15px 45px rgba(0,0,0,.2);
+  backdrop-filter: blur(14px);
 }
-.bubble small{
- display:block;text-align:right;
- color:#d0d9e5;font-size:10px;margin-top:7px;
+
+.hero {
+  text-align: center;
+  padding: 35px 15px;
 }
-.chat-input{
- display:flex;gap:10px;padding:12px;
- background:#132441;
+
+.hero h1 {
+  color: var(--gold);
+  font-size: clamp(28px,5vw,45px);
+  margin-bottom: 8px;
 }
-.chat-input input{
- flex:1;min-width:0;padding:13px;
- border-radius:10px;border:1px solid #ffffff30;
- background:#0b1831;color:white;
+
+.muted { color: var(--muted); }
+
+.hidden { display: none !important; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 15px;
 }
-.chat-input button{
- border:0;border-radius:10px;padding:0 20px;
- background:#d5ad63;font-weight:bold;
+
+.card {
+  background: rgba(28,51,83,.8);
+  border: 1px solid var(--border);
+  padding: 19px;
+  border-radius: 16px;
 }
-.empty{text-align:center;color:#bfc9dd;padding:35px}
-#login{
- max-width:430px;margin:10vh auto;padding:30px;
- background:#101d39eF;border:1px solid #ffffff25;
- border-radius:18px;text-align:center;
+
+.card h3 { color: var(--gold); }
+
+input, select, textarea {
+  width: 100%;
+  padding: 13px;
+  margin: 7px 0 13px;
+  border-radius: 10px;
+  border: 1px solid #405777;
+  background: #102541;
+  color: white;
 }
-#login h1{color:#f4d58b}
-#login p{color:#c4cee0}
-#notice{padding:10px;text-align:center;color:#ffd88d}
-@media(max-width:600px){
- header{height:auto;min-height:60px;padding:10px;align-items:flex-start;gap:10px;flex-direction:column}
- .menu{width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
- .menu button{font-size:11px;padding:10px 3px}
- main{height:calc(100dvh - 112px);padding:7px}
- .page{border-radius:10px}
- .bubble{max-width:88%}
- .form{padding:15px}
- .chat-body{padding:12px}
+
+textarea { resize: vertical; min-height: 75px; }
+
+label { color: #d5dfed; font-size: 13px; }
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 20px 0;
+}
+
+.nav button.active {
+  background: var(--gold);
+  color: #17243b;
+}
+
+.chat-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 15px;
+}
+
+.profile-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.profile-item {
+  padding: 13px;
+  border-radius: 12px;
+  background: #1b3557;
+  cursor: pointer;
+  border: 1px solid transparent;
+  overflow-wrap: anywhere;
+}
+
+.profile-item.active {
+  border-color: var(--gold);
+  background: #29466c;
+}
+
+.chat-box {
+  height: 390px;
+  overflow-y: auto;
+  padding: 15px;
+  background: rgba(4,14,31,.65);
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.message {
+  max-width: 82%;
+  padding: 12px 15px;
+  border-radius: 15px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.message.mine {
+  align-self: flex-end;
+  background: #315c76;
+}
+
+.message.theirs {
+  align-self: flex-start;
+  background: #253c5d;
+}
+
+.chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.call-button {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  font-size: 21px;
+  background: #247d65;
+  color: white;
+}
+
+.chat-compose {
+  display: flex;
+  gap: 9px;
+  margin-top: 12px;
+}
+
+.chat-compose input { margin: 0; }
+
+.status {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  padding: 25px;
+}
+
+@media(max-width:650px) {
+  header { padding: 14px; }
+  .chat-layout { grid-template-columns: 1fr; }
+  .profile-list {
+    flex-direction: row;
+    overflow-x: auto;
+  }
+  .profile-item { min-width: 145px; }
+  .chat-box { height: 55vh; }
+  .panel { padding: 15px; }
 }
 </style>
 </head>
 
 <body>
 
-<div id="login">
- <h1>🌙 Glow Astro</h1>
- <p>Welcome to your personal astrology space.</p>
- <div id="googleButton"></div>
- <p id="loginError"></p>
-</div>
-
-<div id="app" class="hidden">
-
 <header>
- <div class="logo">🌙 Glow Astro</div>
- <nav class="menu">
-  <button id="messagesTab" onclick="showPage('profiles')">Messages</button>
-  <button id="birthTab" onclick="showPage('birth')">Birth Data</button>
-  <button id="supportTab" onclick="openSupport()">Support</button>
-  <button onclick="logout()">Logout</button>
- </nav>
+  <div class="logo">☾ GLOW ASTRO</div>
+  <div>
+    <span id="userLabel" class="muted"></span>
+    <button id="logoutBtn" class="secondary hidden">Logout</button>
+  </div>
 </header>
 
-<main>
+<main class="container">
 
-<section id="profilesPage" class="page hidden">
- <div class="heading">
-  <h2>Messages</h2>
-  <p>Select a person's name to open their private conversation.</p>
- </div>
- <div id="profileCards" class="cards"></div>
+<section id="loginSection" class="panel hero">
+  <div style="font-size:55px">🌙</div>
+  <h1>Welcome to Glow Astro</h1>
+  <p class="muted">Your personal cosmic space</p>
+  <p class="muted">Sign in to access your profiles and conversations.</p>
+
+  <div id="googleButton" style="display:flex;justify-content:center;margin:25px 0"></div>
+  <p id="loginStatus" class="status"></p>
 </section>
 
-<section id="birthPage" class="page hidden">
- <div class="heading">
-  <h2>Birth Data</h2>
-  <p>Add and manage different people's birth details.</p>
- </div>
+<section id="appSection" class="hidden">
 
- <div class="form">
-  <form id="profileForm">
-   <label>Full Name</label>
-   <input id="personName" required maxlength="100" placeholder="Enter full name">
-
-   <label>Date of Birth</label>
-   <input id="birthDate" type="date" required>
-
-   <label>Time of Birth</label>
-   <input id="birthTime" type="time" required>
-
-   <label>Country</label>
-   <input id="country" required placeholder="Enter country">
-
-   <label>State</label>
-   <input id="state" placeholder="Enter state">
-
-   <label>City</label>
-   <input id="city" placeholder="Enter city">
-
-   <label>Birth Place / Hospital</label>
-   <input id="birthPlace" placeholder="Enter birth place">
-
-   <button class="primary" type="submit">Save Birth Data</button>
-  </form>
-  <p id="birthStatus"></p>
- </div>
-</section>
-
-<section id="chatPage" class="page chat-page hidden">
- <div class="chat-top">
-  <button onclick="showPage('profiles')">← Back</button>
-  <div>
-   <h3 id="chatName">Messages</h3>
-   <small id="chatSubtitle">Private conversation</small>
+  <div class="panel hero">
+    <h1 id="welcomeTitle">Welcome!</h1>
+    <p class="muted">Explore your personal astrology space.</p>
   </div>
- </div>
- <div id="chatBody" class="chat-body"></div>
- <form id="chatForm" class="chat-input">
-  <input id="chatText" maxlength="5000" placeholder="Type a message..." required>
-  <button type="submit">Send</button>
- </form>
-</section>
 
-<section id="supportPage" class="page chat-page hidden">
- <div class="chat-top">
-  <button onclick="showPage('profiles')">← Back</button>
-  <div>
-   <h3>Glow Astro Support</h3>
-   <small>Contact the support team</small>
+  <div class="nav">
+    <button class="secondary active" data-page="profilesPage">Birth Profiles</button>
+    <button class="secondary" data-page="messagePage">Message Chat</button>
+    <button class="secondary" data-page="supportPage">Support Chat</button>
   </div>
- </div>
- <div id="supportBody" class="chat-body"></div>
- <form id="supportForm" class="chat-input">
-  <input id="supportText" maxlength="5000" placeholder="Message support..." required>
-  <button type="submit">Send</button>
- </form>
-</section>
 
+  <!-- BIRTH PROFILES -->
+  <section id="profilesPage" class="panel page">
+    <h2 style="color:var(--gold)">✦ Birth Profiles</h2>
+    <p class="muted">Create and manage your birth profiles.</p>
+
+    <button class="gold" id="showProfileForm">+ Add New Profile</button>
+
+    <form id="profileForm" class="hidden" style="margin-top:20px">
+      <label>Full Name</label>
+      <input name="full_name" required>
+
+      <label>Date of Birth</label>
+      <input type="date" name="birth_date" required>
+
+      <label>Time of Birth</label>
+      <input type="time" name="birth_time">
+
+      <label>Country</label>
+      <input name="country">
+
+      <label>State</label>
+      <input name="state">
+
+      <label>City</label>
+      <input name="city">
+
+      <label>Birth Place</label>
+      <input name="birth_place">
+
+      <button class="gold" type="submit">Save Profile</button>
+      <button class="secondary" type="button" id="cancelProfile">Cancel</button>
+    </form>
+
+    <div id="profilesList" class="grid" style="margin-top:20px"></div>
+    <p id="profileStatus" class="status"></p>
+  </section>
+
+  <!-- PERSONAL MESSAGE CHAT -->
+  <section id="messagePage" class="panel page hidden">
+    <h2 style="color:var(--gold)">✦ Message Chat</h2>
+    <p class="muted">Choose a birth profile to open its personal chat.</p>
+
+    <div class="chat-layout">
+      <div>
+        <h3>Your Profiles</h3>
+        <div id="chatProfiles" class="profile-list"></div>
+      </div>
+
+      <div>
+        <div class="chat-header">
+          <div>
+            <h3 id="personalChatName">Select a Profile</h3>
+            <div class="status" id="personalChatStatus">Personal Message Chat</div>
+          </div>
+          <button class="call-button" id="callButton" title="Voice Call" disabled>☎</button>
+        </div>
+
+        <div id="personalMessages" class="chat-box">
+          <p class="muted">Select a profile to load messages.</p>
+        </div>
+
+        <form id="personalMessageForm" class="chat-compose">
+          <input id="personalMessageInput" placeholder="Write your message..." autocomplete="off" required disabled>
+          <button class="gold" type="submit" disabled id="personalSend">Send</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUPPORT CHAT -->
+  <section id="supportPage" class="panel page hidden">
+    <h2 style="color:var(--gold)">✦ Support Chat</h2>
+    <p class="muted">Contact the Glow Astro support team.</p>
+
+    <div id="supportMessages" class="chat-box">
+      <p class="muted">Loading support messages...</p>
+    </div>
+
+    <form id="supportMessageForm" class="chat-compose">
+      <input id="supportMessageInput" placeholder="Write to support..." autocomplete="off" required>
+      <button class="gold" type="submit">Send</button>
+    </form>
+    <p id="supportStatus" class="status"></p>
+  </section>
+
+</section>
 </main>
-<div id="notice"></div>
-</div>
+
+<footer>© 2026 Glow Astro · Your Cosmic Space</footer>
 
 <script>
-const API = "https://glow-astro-backend.onrender.com";
+const API = "https://glow-astro-backend.onrender.com/api";
+
 const GOOGLE_CLIENT_ID =
 "538134647437-r8r2adskjm07m2gfd0c5pl3mgok8rsea.apps.googleusercontent.com";
 
-let authToken = "";
+let token = localStorage.getItem("glow_token");
+let user = null;
 let profiles = [];
-let activeProfile = null;
-let refreshTimer = null;
+let selectedProfile = null;
 
-function api(path, options={}) {
- return fetch(API + path, {
-  ...options,
-  headers:{
-   "Content-Type":"application/json",
-   "Authorization":"Bearer "+authToken,
-   ...(options.headers || {})
-  },
-  credentials:"omit"
- });
+const $ = id => document.getElementById(id);
+
+function showStatus(id, text) {
+  $(id).textContent = text;
 }
 
-function notice(message){
- document.getElementById("notice").textContent=message;
-}
-
-function showPage(page){
- clearInterval(refreshTimer);
- ["profilesPage","birthPage","chatPage","supportPage"]
-  .forEach(id=>document.getElementById(id).classList.add("hidden"));
-
- const map={
-  profiles:"profilesPage",
-  birth:"birthPage",
-  chat:"chatPage",
-  support:"supportPage"
- };
- document.getElementById(map[page]).classList.remove("hidden");
-
- document.querySelectorAll(".menu button").forEach(b=>b.classList.remove("active"));
- const tabs={profiles:"messagesTab",birth:"birthTab",support:"supportTab"};
- if(tabs[page]) document.getElementById(tabs[page]).classList.add("active");
-}
-
-function googleLogin(response){
- document.getElementById("loginError").textContent="Signing in...";
- fetch(API+"/api/google-login",{
-  method:"POST",
-  headers:{"Content-Type":"application/json"},
-  body:JSON.stringify({credential:response.credential})
- })
- .then(r=>r.json().then(data=>({ok:r.ok,data})))
- .then(({ok,data})=>{
-  if(!ok) throw new Error(data.error || "Login failed");
-  authToken=data.token;
-  localStorage.setItem("glowAstroToken",authToken);
-  startApp();
- })
- .catch(e=>{
-  document.getElementById("loginError").textContent=e.message;
- });
-}
-
-async function startApp(){
- document.getElementById("login").classList.add("hidden");
- document.getElementById("app").classList.remove("hidden");
- await loadProfiles();
- showPage("profiles");
-}
-
-async function loadProfiles(){
- const r=await api("/api/profiles");
- const data=await r.json();
- if(!r.ok) throw new Error(data.error || "Could not load profiles");
- profiles=data.profiles || [];
- renderProfiles();
-}
-
-function renderProfiles(){
- const box=document.getElementById("profileCards");
- box.innerHTML="";
-
- if(!profiles.length){
-  box.innerHTML='<div class="empty">No Birth Data yet. Open Birth Data to add a person.</div>';
-  return;
- }
-
- profiles.forEach(p=>{
-  const card=document.createElement("div");
-  card.className="profile-card";
-
-  const title=document.createElement("h3");
-  title.textContent="👤 "+p.personName;
-
-  const details=document.createElement("p");
-  details.textContent=(p.birthDate || "")+" · "+(p.country || "");
-
-  const actions=document.createElement("div");
-  actions.className="card-actions";
-
-  const open=document.createElement("button");
-  open.className="primary";
-  open.textContent="Open Chat";
-  open.onclick=()=>openChat(p);
-
-  const del=document.createElement("button");
-  del.className="danger";
-  del.textContent="Delete";
-  del.onclick=()=>deleteProfile(p.id);
-
-  actions.append(open,del);
-  card.append(title,details,actions);
-  card.onclick=(e)=>{
-   if(e.target.tagName!=="BUTTON") openChat(p);
+async function api(path, options = {}) {
+  const headers = {
+    "Content-Type": "application/json",
+    ...(options.headers || {})
   };
-  box.append(card);
- });
+
+  if (token) headers.Authorization = "Bearer " + token;
+
+  const response = await fetch(API + path, {
+    ...options,
+    headers
+  });
+
+  const data = await response.json().catch(() => ({}));
+
+  if (!response.ok) {
+    throw new Error(data.error || data.message || "Request failed");
+  }
+
+  return data;
 }
 
-document.getElementById("profileForm").addEventListener("submit",async e=>{
- e.preventDefault();
- const body={
-  personName:personName.value.trim(),
-  birthDate:birthDate.value,
-  birthTime:birthTime.value,
-  country:country.value.trim(),
-  state:state.value.trim(),
-  city:city.value.trim(),
-  birthPlace:birthPlace.value.trim()
- };
+function getArray(data, key) {
+  if (Array.isArray(data)) return data;
+  if (Array.isArray(data[key])) return data[key];
+  if (Array.isArray(data.items)) return data.items;
+  return [];
+}
 
- try{
-  const r=await api("/api/profiles",{
-   method:"POST",body:JSON.stringify(body)
+function safeText(value) {
+  return String(value ?? "");
+}
+
+function addMessage(container, message) {
+  const div = document.createElement("div");
+  const sender = safeText(message.sender || message.role).toLowerCase();
+
+  const mine = ["user", "viewer", "me"].includes(sender);
+
+  div.className = "message " + (mine ? "mine" : "theirs");
+  div.textContent = safeText(message.message ?? message.text);
+
+  container.appendChild(div);
+}
+
+function scrollChat(id) {
+  const box = $(id);
+  box.scrollTop = box.scrollHeight;
+}
+
+function showPage(pageId) {
+  document.querySelectorAll(".page").forEach(p => p.classList.add("hidden"));
+  $(pageId).classList.remove("hidden");
+
+  document.querySelectorAll(".nav button").forEach(b => {
+    b.classList.toggle("active", b.dataset.page === pageId);
   });
-  const data=await r.json();
-  if(!r.ok) throw new Error(data.error || "Could not save");
-  e.target.reset();
+
+  if (pageId === "profilesPage") loadProfiles();
+  if (pageId === "supportPage") loadSupport();
+  if (pageId === "messagePage") loadChatProfiles();
+}
+
+document.querySelectorAll(".nav button").forEach(button => {
+  button.addEventListener("click", () => showPage(button.dataset.page));
+});
+
+// GOOGLE LOGIN
+
+function handleGoogleLogin(response) {
+  loginWithGoogle(response.credential);
+}
+
+async function loginWithGoogle(credential) {
+  showStatus("loginStatus", "Signing in...");
+
+  try {
+    const data = await api("/google-login", {
+      method: "POST",
+      body: JSON.stringify({
+        credential: credential,
+        id_token: credential
+      })
+    });
+
+    if (!data.token) throw new Error("Login response did not contain a token.");
+
+    token = data.token;
+    localStorage.setItem("glow_token", token);
+
+    user = data.user || data.profile || {};
+    await startApp();
+
+  } catch (error) {
+    showStatus("loginStatus", error.message);
+  }
+}
+
+function initializeGoogle() {
+  if (!window.google?.accounts?.id) {
+    setTimeout(initializeGoogle, 500);
+    return;
+  }
+
+  google.accounts.id.initialize({
+    client_id: GOOGLE_CLIENT_ID,
+    callback: handleGoogleLogin
+  });
+
+  google.accounts.id.renderButton($("googleButton"), {
+    theme: "filled_black",
+    size: "large",
+    shape: "pill",
+    text: "signin_with"
+  });
+}
+
+initializeGoogle();
+
+// START APPLICATION
+
+async function startApp() {
+  $("loginSection").classList.add("hidden");
+  $("appSection").classList.remove("hidden");
+  $("logoutBtn").classList.remove("hidden");
+
+  const name = user?.name || user?.full_name || user?.email || "Welcome";
+  $("welcomeTitle").textContent = "Welcome, " + name;
+  $("userLabel").textContent = name;
+
   await loadProfiles();
-  showPage("profiles");
-  notice("Birth Data saved successfully.");
- }catch(err){notice(err.message)}
+}
+
+async function restoreSession() {
+  if (!token) return;
+
+  try {
+    // Verify the saved session by loading protected profiles.
+    await startApp();
+  } catch (error) {
+    localStorage.removeItem("glow_token");
+    token = null;
+    $("loginSection").classList.remove("hidden");
+    $("appSection").classList.add("hidden");
+  }
+}
+
+// LOGOUT
+
+$("logoutBtn").addEventListener("click", async () => {
+  try {
+    await api("/logout", { method: "POST" });
+  } catch (error) {}
+
+  localStorage.removeItem("glow_token");
+  token = null;
+  profiles = [];
+  selectedProfile = null;
+
+  $("appSection").classList.add("hidden");
+  $("loginSection").classList.remove("hidden");
+  $("logoutBtn").classList.add("hidden");
+  $("userLabel").textContent = "";
 });
 
-async function deleteProfile(id){
- if(!confirm("Delete this Birth Profile and its messages?")) return;
- try{
-  const r=await api("/api/profiles/"+id,{method:"DELETE"});
-  const data=await r.json();
-  if(!r.ok) throw new Error(data.error || "Delete failed");
+// PROFILE MANAGEMENT
+
+$("showProfileForm").addEventListener("click", () => {
+  $("profileForm").classList.remove("hidden");
+});
+
+$("cancelProfile").addEventListener("click", () => {
+  $("profileForm").reset();
+  $("profileForm").classList.add("hidden");
+});
+
+async function loadProfiles() {
+  try {
+    const data = await api("/profiles");
+    profiles = getArray(data, "profiles");
+
+    renderProfiles();
+    renderChatProfiles();
+
+  } catch (error) {
+    showStatus("profileStatus", error.message);
+  }
+}
+
+function renderProfiles() {
+  const list = $("profilesList");
+  list.replaceChildren();
+
+  if (!profiles.length) {
+    list.textContent = "No birth profiles yet. Add your first profile.";
+    return;
+  }
+
+  profiles.forEach(profile => {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const title = document.createElement("h3");
+    title.textContent = safeText(profile.full_name || profile.name || "Birth Profile");
+
+    const details = document.createElement("p");
+    details.className = "muted";
+    details.textContent =
+      safeText(profile.birth_date || "") +
+      (profile.city ? " · " + profile.city : "");
+
+    const remove = document.createElement("button");
+    remove.className = "danger";
+    remove.textContent = "Delete Profile";
+
+    remove.addEventListener("click", async () => {
+      if (!confirm("Delete this birth profile?")) return;
+
+      try {
+        await api("/profiles/" + encodeURIComponent(profile.id), {
+          method: "DELETE"
+        });
+
+        if (selectedProfile?.id === profile.id) {
+          selectedProfile = null;
+          clearPersonalChat();
+        }
+
+        await loadProfiles();
+
+      } catch (error) {
+        showStatus("profileStatus", error.message);
+      }
+    });
+
+    card.append(title, details, remove);
+    list.appendChild(card);
+  });
+}
+
+$("profileForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const form = new FormData(event.target);
+  const profile = Object.fromEntries(form.entries());
+
+  try {
+    await api("/profiles", {
+      method: "POST",
+      body: JSON.stringify(profile)
+    });
+
+    event.target.reset();
+    event.target.classList.add("hidden");
+
+    showStatus("profileStatus", "Profile saved successfully.");
+    await loadProfiles();
+
+  } catch (error) {
+    showStatus("profileStatus", error.message);
+  }
+});
+
+// PERSONAL MESSAGE CHAT
+
+function renderChatProfiles() {
+  const list = $("chatProfiles");
+  list.replaceChildren();
+
+  profiles.forEach(profile => {
+    const item = document.createElement("div");
+    item.className = "profile-item";
+
+    if (selectedProfile?.id === profile.id) {
+      item.classList.add("active");
+    }
+
+    item.textContent = safeText(profile.full_name || profile.name || "Profile");
+
+    item.addEventListener("click", () => selectProfile(profile));
+
+    list.appendChild(item);
+  });
+}
+
+async function selectProfile(profile) {
+  selectedProfile = profile;
+
+  $("personalChatName").textContent =
+    safeText(profile.full_name || profile.name || "Personal Chat");
+
+  $("personalChatStatus").textContent = "Personal Message Chat";
+
+  $("personalMessageInput").disabled = false;
+  $("personalSend").disabled = false;
+
+  // Call UI is shown, but calling requires the authenticated
+  // WebRTC signaling service to be integrated in the backend.
+  $("callButton").disabled = true;
+  $("callButton").title = "Voice calling will be enabled after backend integration";
+
+  renderChatProfiles();
+  await loadPersonalMessages();
+}
+
+function clearPersonalChat() {
+  $("personalChatName").textContent = "Select a Profile";
+  $("personalMessages").replaceChildren();
+  $("personalMessageInput").disabled = true;
+  $("personalSend").disabled = true;
+  $("callButton").disabled = true;
+}
+
+async function loadChatProfiles() {
   await loadProfiles();
-  notice("Profile deleted.");
- }catch(e){notice(e.message)}
 }
 
-async function openChat(profile){
- activeProfile=profile;
- document.getElementById("chatName").textContent=profile.personName;
- document.getElementById("chatSubtitle").textContent=
-  [profile.birthDate,profile.city,profile.country].filter(Boolean).join(" · ");
- showPage("chat");
- await loadChat();
- refreshTimer=setInterval(loadChat,5000);
+async function loadPersonalMessages() {
+  if (!selectedProfile) return;
+
+  const box = $("personalMessages");
+  box.replaceChildren();
+
+  try {
+    const data = await api(
+      "/messages/" + encodeURIComponent(selectedProfile.id)
+    );
+
+    const messages = getArray(data, "messages");
+
+    if (!messages.length) {
+      const empty = document.createElement("p");
+      empty.className = "muted";
+      empty.textContent = "No messages yet. Start the conversation!";
+      box.appendChild(empty);
+      return;
+    }
+
+    messages.forEach(message => addMessage(box, message));
+    scrollChat("personalMessages");
+
+  } catch (error) {
+    const p = document.createElement("p");
+    p.className = "muted";
+    p.textContent = error.message;
+    box.appendChild(p);
+  }
 }
 
-function addBubble(container,m){
- const bubble=document.createElement("div");
- bubble.className="bubble "+(m.sender==="user"?"mine":"theirs");
- const content=document.createElement("div");
- content.textContent=m.message;
- const time=document.createElement("small");
- time.textContent=m.created_at ? new Date(m.created_at).toLocaleString() : "";
- bubble.append(content,time);
- container.append(bubble);
-}
+$("personalMessageForm").addEventListener("submit", async event => {
+  event.preventDefault();
 
-async function loadChat(){
- if(!activeProfile)return;
- try{
-  const r=await api("/api/messages/"+activeProfile.id);
-  const data=await r.json();
-  if(!r.ok) throw new Error(data.error || "Chat unavailable");
-  const box=document.getElementById("chatBody");
-  const oldScroll=box.scrollTop;
-  const nearBottom=box.scrollHeight-box.clientHeight-oldScroll<100;
-  box.innerHTML="";
-  (data.messages||[]).forEach(m=>addBubble(box,m));
-  if(nearBottom)box.scrollTop=box.scrollHeight;
- }catch(e){notice(e.message)}
-}
+  if (!selectedProfile) return;
 
-document.getElementById("chatForm").addEventListener("submit",async e=>{
- e.preventDefault();
- const input=document.getElementById("chatText");
- const message=input.value.trim();
- if(!message || !activeProfile)return;
- input.value="";
- try{
-  const r=await api("/api/messages/"+activeProfile.id,{
-   method:"POST",body:JSON.stringify({message})
-  });
-  const data=await r.json();
-  if(!r.ok)throw new Error(data.error || "Message failed");
-  await loadChat();
- }catch(err){notice(err.message);input.value=message}
+  const input = $("personalMessageInput");
+  const message = input.value.trim();
+
+  if (!message) return;
+
+  try {
+    await api("/messages/" + encodeURIComponent(selectedProfile.id), {
+      method: "POST",
+      body: JSON.stringify({ message })
+    });
+
+    input.value = "";
+    await loadPersonalMessages();
+
+  } catch (error) {
+    alert(error.message);
+  }
 });
 
-function openSupport(){
- showPage("support");
- loadSupport();
- refreshTimer=setInterval(loadSupport,5000);
+// SUPPORT CHAT
+
+async function loadSupport() {
+  const box = $("supportMessages");
+  box.replaceChildren();
+
+  try {
+    const data = await api("/support");
+    const messages = getArray(data, "messages");
+
+    if (!messages.length) {
+      const p = document.createElement("p");
+      p.className = "muted";
+      p.textContent = "No support messages yet.";
+      box.appendChild(p);
+      return;
+    }
+
+    messages.forEach(message => addMessage(box, message));
+    scrollChat("supportMessages");
+
+  } catch (error) {
+    const p = document.createElement("p");
+    p.className = "muted";
+    p.textContent = error.message;
+    box.appendChild(p);
+  }
 }
 
-async function loadSupport(){
- try{
-  const r=await api("/api/support");
-  const data=await r.json();
-  if(!r.ok)throw new Error(data.error || "Support unavailable");
-  const box=document.getElementById("supportBody");
-  const nearBottom=box.scrollHeight-box.clientHeight-box.scrollTop<100;
-  box.innerHTML="";
-  (data.messages||[]).forEach(m=>addBubble(box,m));
-  if(nearBottom)box.scrollTop=box.scrollHeight;
- }catch(e){notice(e.message)}
-}
+$("supportMessageForm").addEventListener("submit", async event => {
+  event.preventDefault();
 
-document.getElementById("supportForm").addEventListener("submit",async e=>{
- e.preventDefault();
- const input=document.getElementById("supportText");
- const message=input.value.trim();
- if(!message)return;
- input.value="";
- try{
-  const r=await api("/api/support",{
-   method:"POST",body:JSON.stringify({message})
-  });
-  const data=await r.json();
-  if(!r.ok)throw new Error(data.error || "Could not send");
-  await loadSupport();
- }catch(err){notice(err.message);input.value=message}
+  const input = $("supportMessageInput");
+  const message = input.value.trim();
+
+  if (!message) return;
+
+  try {
+    await api("/support", {
+      method: "POST",
+      body: JSON.stringify({ message })
+    });
+
+    input.value = "";
+    await loadSupport();
+
+  } catch (error) {
+    showStatus("supportStatus", error.message);
+  }
 });
 
-async function logout(){
- clearInterval(refreshTimer);
- try{await api("/api/logout",{method:"POST"})}catch(e){}
- authToken="";
- localStorage.removeItem("glowAstroToken");
- location.reload();
-}
+// VOICE CALL BUTTON
 
-window.addEventListener("load",()=>{
- const saved=localStorage.getItem("glowAstroToken");
- if(saved){
-  authToken=saved;
-  startApp().catch(()=>{
-   authToken="";
-   localStorage.removeItem("glowAstroToken");
-   showLogin();
-  });
- }
+$("callButton").addEventListener("click", () => {
+  alert("Voice calling is not connected yet. The authenticated WebRTC calling backend must be installed first.");
 });
 
-function showLogin(){
- document.getElementById("login").classList.remove("hidden");
- document.getElementById("app").classList.add("hidden");
-}
-
-function initializeGoogle(){
- if(!window.google || !google.accounts)return;
- google.accounts.id.initialize({
-  client_id:GOOGLE_CLIENT_ID,
-  callback:googleLogin
- });
- google.accounts.id.renderButton(
-  document.getElementById("googleButton"),
-  {theme:"filled_blue",size:"large",shape:"pill",text:"continue_with"}
- );
-}
-const googleWait=setInterval(()=>{
- if(window.google && google.accounts){
-  clearInterval(googleWait);
-  initializeGoogle();
- }
-},300);
+restoreSession();
 </script>
+
 </body>
 </html>
