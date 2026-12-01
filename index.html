@@ -288,8 +288,6 @@ footer {
     <button class="secondary" data-page="supportPage">Support Chat</button>
   </div>
 
-  <!-- BIRTH PROFILES -->
-
   <section id="profilesPage" class="panel page">
     <h2 style="color:var(--gold)">✦ Birth Profiles</h2>
     <p class="muted">Create and manage your birth profiles.</p>
@@ -335,8 +333,6 @@ footer {
     <p id="profileStatus" class="status"></p>
   </section>
 
-  <!-- PERSONAL MESSAGE CHAT -->
-
   <section id="messagePage" class="panel page hidden">
     <h2 style="color:var(--gold)">✦ Message Chat</h2>
     <p class="muted">Choose a birth profile to open its personal chat.</p>
@@ -353,7 +349,8 @@ footer {
             <h3 id="personalChatName">Select a Profile</h3>
             <div class="status" id="personalChatStatus">Personal Message Chat</div>
           </div>
-          <button class="call-button" id="callButton" title="Voice Call" disabled>☎</button>
+          <button class="call-button" id="callButton"
+                  title="Voice calling not yet connected" disabled>☎</button>
         </div>
 
         <div id="personalMessages" class="chat-box">
@@ -369,8 +366,6 @@ footer {
       </div>
     </div>
   </section>
-
-  <!-- SUPPORT CHAT -->
 
   <section id="supportPage" class="panel page hidden">
     <h2 style="color:var(--gold)">✦ Support Chat</h2>
@@ -396,7 +391,6 @@ footer {
 <footer>© 2026 Glow Astro · Your Cosmic Space</footer>
 
 <script>
-
 const API = "https://glow-astro-backend.onrender.com/api";
 
 const GOOGLE_CLIENT_ID =
@@ -409,14 +403,13 @@ let selectedProfile = null;
 
 const $ = id => document.getElementById(id);
 
-function showStatus(id, text) {
-  $(id).textContent = text;
+function showStatus(id, message) {
+  $(id).textContent = message;
 }
 
 // API REQUEST
 
 async function api(path, options = {}) {
-
   const headers = {
     "Content-Type": "application/json",
     ...(options.headers || {})
@@ -434,9 +427,7 @@ async function api(path, options = {}) {
   const data = await response.json().catch(() => ({}));
 
   if (!response.ok) {
-    throw new Error(
-      data.error || data.message || "Request failed"
-    );
+    throw new Error(data.error || data.message || "Request failed");
   }
 
   return data;
@@ -454,20 +445,14 @@ function safeText(value) {
 }
 
 function addMessage(container, message) {
-
   const div = document.createElement("div");
 
-  const sender = safeText(
-    message.sender || message.role
-  ).toLowerCase();
+  const sender = safeText(message.sender || message.role).toLowerCase();
 
   const mine = ["user", "viewer", "me"].includes(sender);
 
   div.className = "message " + (mine ? "mine" : "theirs");
-
-  div.textContent = safeText(
-    message.message ?? message.text
-  );
+  div.textContent = safeText(message.message ?? message.text);
 
   container.appendChild(div);
 }
@@ -480,7 +465,6 @@ function scrollChat(id) {
 // NAVIGATION
 
 function showPage(pageId) {
-
   document.querySelectorAll(".page").forEach(page => {
     page.classList.add("hidden");
   });
@@ -488,10 +472,7 @@ function showPage(pageId) {
   $(pageId).classList.remove("hidden");
 
   document.querySelectorAll(".nav button").forEach(button => {
-    button.classList.toggle(
-      "active",
-      button.dataset.page === pageId
-    );
+    button.classList.toggle("active", button.dataset.page === pageId);
   });
 
   if (pageId === "profilesPage") loadProfiles();
@@ -500,23 +481,24 @@ function showPage(pageId) {
 }
 
 document.querySelectorAll(".nav button").forEach(button => {
-  button.addEventListener("click", () => {
-    showPage(button.dataset.page);
-  });
+  button.addEventListener("click", () => showPage(button.dataset.page));
 });
 
 // GOOGLE LOGIN
 
 function handleGoogleLogin(response) {
+  if (!response || !response.credential) {
+    showStatus("loginStatus", "Google did not return a login credential.");
+    return;
+  }
+
   loginWithGoogle(response.credential);
 }
 
 async function loginWithGoogle(credential) {
-
   showStatus("loginStatus", "Signing in...");
 
   try {
-
     const data = await api("/google-login", {
       method: "POST",
       body: JSON.stringify({
@@ -530,10 +512,8 @@ async function loginWithGoogle(credential) {
     }
 
     token = data.token;
-
     localStorage.setItem("glow_token", token);
-
-    user = data.user || data.profile || {};
+    user = data.user || {};
 
     await startApp();
 
@@ -543,33 +523,39 @@ async function loginWithGoogle(credential) {
 }
 
 function initializeGoogle() {
-
   if (!window.google?.accounts?.id) {
     setTimeout(initializeGoogle, 500);
     return;
   }
 
-  google.accounts.id.initialize({
-    client_id: GOOGLE_CLIENT_ID,
-    callback: handleGoogleLogin
-  });
+  try {
+    google.accounts.id.initialize({
+      client_id: GOOGLE_CLIENT_ID,
+      callback: handleGoogleLogin
+    });
 
-  google.accounts.id.renderButton(
-    $("googleButton"),
-    {
-      theme: "filled_black",
-      size: "large",
-      shape: "pill",
-      text: "signin_with"
-    }
-  );
+    $("googleButton").replaceChildren();
+
+    google.accounts.id.renderButton(
+      $("googleButton"),
+      {
+        theme: "filled_black",
+        size: "large",
+        shape: "pill",
+        text: "signin_with",
+        width: 250
+      }
+    );
+
+  } catch (error) {
+    showStatus("loginStatus", "Could not load Google Sign-In.");
+  }
 }
-
-initializeGoogle();
 
 // START APPLICATION
 
 async function startApp() {
+  await loadProfiles();
 
   $("loginSection").classList.add("hidden");
   $("appSection").classList.remove("hidden");
@@ -583,20 +569,14 @@ async function startApp() {
 
   $("welcomeTitle").textContent = "Welcome, " + name;
   $("userLabel").textContent = name;
-
-  await loadProfiles();
 }
 
 async function restoreSession() {
-
   if (!token) return;
 
   try {
-
     await startApp();
-
   } catch (error) {
-
     localStorage.removeItem("glow_token");
     token = null;
 
@@ -608,7 +588,6 @@ async function restoreSession() {
 // LOGOUT
 
 $("logoutBtn").addEventListener("click", async () => {
-
   try {
     await api("/logout", { method: "POST" });
   } catch (error) {}
@@ -616,106 +595,78 @@ $("logoutBtn").addEventListener("click", async () => {
   localStorage.removeItem("glow_token");
 
   token = null;
+  user = null;
   profiles = [];
   selectedProfile = null;
 
   $("appSection").classList.add("hidden");
   $("loginSection").classList.remove("hidden");
   $("logoutBtn").classList.add("hidden");
-
   $("userLabel").textContent = "";
+
+  clearPersonalChat();
+  initializeGoogle();
 });
 
 // PROFILE MANAGEMENT
 
 $("showProfileForm").addEventListener("click", () => {
-
   $("profileForm").classList.remove("hidden");
-
   $("profileFullName").focus();
 });
 
 $("cancelProfile").addEventListener("click", () => {
-
   $("profileForm").reset();
-
   $("profileForm").classList.add("hidden");
-
   showStatus("profileStatus", "");
 });
 
 // LOAD PROFILES
 
 async function loadProfiles() {
+  const data = await api("/profiles");
 
-  try {
+  profiles = getArray(data, "profiles");
 
-    const data = await api("/profiles");
-
-    profiles = getArray(data, "profiles");
-
-    renderProfiles();
-    renderChatProfiles();
-
-  } catch (error) {
-
-    showStatus("profileStatus", error.message);
-  }
+  renderProfiles();
+  renderChatProfiles();
 }
 
 // DISPLAY PROFILES
 
 function renderProfiles() {
-
   const list = $("profilesList");
-
   list.replaceChildren();
 
   if (!profiles.length) {
-
-    list.textContent =
-      "No birth profiles yet. Add your first profile.";
-
+    list.textContent = "No birth profiles yet. Add your first profile.";
     return;
   }
 
   profiles.forEach(profile => {
-
     const card = document.createElement("div");
-
     card.className = "card";
 
     const title = document.createElement("h3");
-
-    title.textContent = safeText(
-      profile.full_name ||
-      profile.name ||
-      "Birth Profile"
-    );
+    title.textContent = safeText(profile.full_name || profile.name || "Birth Profile");
 
     const details = document.createElement("p");
-
     details.className = "muted";
-
     details.textContent =
       safeText(profile.birth_date || "") +
       (profile.city ? " · " + profile.city : "");
 
     const remove = document.createElement("button");
-
     remove.className = "danger";
     remove.textContent = "Delete Profile";
 
     remove.addEventListener("click", async () => {
-
       if (!confirm("Delete this birth profile?")) return;
 
       try {
-
-        await api(
-          "/profiles/" + encodeURIComponent(profile.id),
-          { method: "DELETE" }
-        );
+        await api("/profiles/" + encodeURIComponent(profile.id), {
+          method: "DELETE"
+        });
 
         if (selectedProfile?.id === profile.id) {
           selectedProfile = null;
@@ -723,122 +674,70 @@ function renderProfiles() {
         }
 
         await loadProfiles();
+        showStatus("profileStatus", "Profile deleted.");
 
       } catch (error) {
-
         showStatus("profileStatus", error.message);
       }
     });
 
     card.append(title, details, remove);
-
     list.appendChild(card);
   });
 }
 
-// FIXED SAVE PROFILE FUNCTION
+// SAVE PROFILE
 
 $("profileForm").addEventListener("submit", async event => {
-
   event.preventDefault();
 
   const formElement = event.currentTarget;
-
   const saveButton = $("saveProfileBtn");
 
   if (saveButton.disabled) return;
 
   const form = new FormData(formElement);
-
-  const fullName = String(
-    form.get("full_name") || ""
-  ).trim();
-
-  // Validate the actual name input.
+  const fullName = String(form.get("full_name") || "").trim();
 
   if (!fullName) {
-
-    showStatus(
-      "profileStatus",
-      "Enter the person's name."
-    );
-
+    showStatus("profileStatus", "Enter the person's name.");
     $("profileFullName").focus();
-
     return;
   }
 
-  // Send both possible name fields for backend compatibility.
-
   const profile = {
-
     name: fullName,
-
     full_name: fullName,
-
-    birth_date: String(
-      form.get("birth_date") || ""
-    ),
-
-    birth_time: String(
-      form.get("birth_time") || ""
-    ),
-
-    country: String(
-      form.get("country") || ""
-    ).trim(),
-
-    state: String(
-      form.get("state") || ""
-    ).trim(),
-
-    city: String(
-      form.get("city") || ""
-    ).trim(),
-
-    birth_place: String(
-      form.get("birth_place") || ""
-    ).trim()
+    birth_date: String(form.get("birth_date") || ""),
+    birth_time: String(form.get("birth_time") || ""),
+    country: String(form.get("country") || "").trim(),
+    state: String(form.get("state") || "").trim(),
+    city: String(form.get("city") || "").trim(),
+    birth_place: String(form.get("birth_place") || "").trim()
   };
 
   saveButton.disabled = true;
   saveButton.textContent = "Saving...";
 
-  showStatus(
-    "profileStatus",
-    "Saving your profile..."
-  );
+  showStatus("profileStatus", "Saving your profile...");
 
   try {
-
-    const result = await api("/profiles", {
-
+    await api("/profiles", {
       method: "POST",
-
       body: JSON.stringify(profile)
-
     });
 
     formElement.reset();
-
     formElement.classList.add("hidden");
-
-    showStatus(
-      "profileStatus",
-      "Profile saved successfully!"
-    );
 
     await loadProfiles();
 
-  } catch (error) {
+    showStatus("profileStatus", "Profile saved successfully!");
 
-    showStatus(
-      "profileStatus",
-      error.message
-    );
+  } catch (error) {
+    showStatus("profileStatus", error.message);
 
   } finally {
-
     saveButton.disabled = false;
     saveButton.textContent = "Save Profile";
   }
@@ -847,71 +746,51 @@ $("profileForm").addEventListener("submit", async event => {
 // PERSONAL MESSAGE CHAT
 
 function renderChatProfiles() {
-
   const list = $("chatProfiles");
-
   list.replaceChildren();
 
   profiles.forEach(profile => {
-
     const item = document.createElement("div");
-
     item.className = "profile-item";
 
     if (selectedProfile?.id === profile.id) {
       item.classList.add("active");
     }
 
-    item.textContent = safeText(
-      profile.full_name ||
-      profile.name ||
-      "Profile"
-    );
+    item.textContent = safeText(profile.full_name || profile.name || "Profile");
 
-    item.addEventListener("click", () => {
-      selectProfile(profile);
-    });
+    item.addEventListener("click", () => selectProfile(profile));
 
     list.appendChild(item);
   });
 }
 
 async function selectProfile(profile) {
-
   selectedProfile = profile;
 
-  $("personalChatName").textContent = safeText(
-    profile.full_name ||
-    profile.name ||
-    "Personal Chat"
-  );
+  $("personalChatName").textContent =
+    safeText(profile.full_name || profile.name || "Personal Chat");
 
-  $("personalChatStatus").textContent =
-    "Personal Message Chat";
+  $("personalChatStatus").textContent = "Personal Message Chat";
 
   $("personalMessageInput").disabled = false;
   $("personalSend").disabled = false;
 
+  // Calling is not activated until a real receiver and WebRTC interface
+  // are connected to this chat.
   $("callButton").disabled = true;
 
-  $("callButton").title =
-    "Voice calling will be enabled after backend integration";
-
   renderChatProfiles();
-
   await loadPersonalMessages();
 }
 
 function clearPersonalChat() {
-
   $("personalChatName").textContent = "Select a Profile";
-
+  $("personalChatStatus").textContent = "Personal Message Chat";
   $("personalMessages").replaceChildren();
 
   $("personalMessageInput").disabled = true;
-
   $("personalSend").disabled = true;
-
   $("callButton").disabled = true;
 }
 
@@ -920,15 +799,12 @@ async function loadChatProfiles() {
 }
 
 async function loadPersonalMessages() {
-
   if (!selectedProfile) return;
 
   const box = $("personalMessages");
-
   box.replaceChildren();
 
   try {
-
     const data = await api(
       "/messages/" + encodeURIComponent(selectedProfile.id)
     );
@@ -936,50 +812,35 @@ async function loadPersonalMessages() {
     const messages = getArray(data, "messages");
 
     if (!messages.length) {
-
       const empty = document.createElement("p");
-
       empty.className = "muted";
-
-      empty.textContent =
-        "No messages yet. Start the conversation!";
-
+      empty.textContent = "No messages yet. Start the conversation!";
       box.appendChild(empty);
-
       return;
     }
 
-    messages.forEach(message => {
-      addMessage(box, message);
-    });
-
+    messages.forEach(message => addMessage(box, message));
     scrollChat("personalMessages");
 
   } catch (error) {
-
     const p = document.createElement("p");
-
     p.className = "muted";
     p.textContent = error.message;
-
     box.appendChild(p);
   }
 }
 
 $("personalMessageForm").addEventListener("submit", async event => {
-
   event.preventDefault();
 
   if (!selectedProfile) return;
 
   const input = $("personalMessageInput");
-
   const message = input.value.trim();
 
   if (!message) return;
 
   try {
-
     await api(
       "/messages/" + encodeURIComponent(selectedProfile.id),
       {
@@ -989,11 +850,9 @@ $("personalMessageForm").addEventListener("submit", async event => {
     );
 
     input.value = "";
-
     await loadPersonalMessages();
 
   } catch (error) {
-
     alert(error.message);
   }
 });
@@ -1001,36 +860,67 @@ $("personalMessageForm").addEventListener("submit", async event => {
 // SUPPORT CHAT
 
 async function loadSupport() {
-
   const box = $("supportMessages");
-
   box.replaceChildren();
 
   try {
-
     const data = await api("/support");
-
     const messages = getArray(data, "messages");
 
     if (!messages.length) {
-
       const p = document.createElement("p");
-
       p.className = "muted";
-
       p.textContent = "No support messages yet.";
-
       box.appendChild(p);
-
       return;
     }
 
-    messages.forEach(message => {
-      addMessage(box, message);
-    });
-
+    messages.forEach(message => addMessage(box, message));
     scrollChat("supportMessages");
 
   } catch (error) {
+    const p = document.createElement("p");
+    p.className = "muted";
+    p.textContent = error.message;
+    box.appendChild(p);
+  }
+}
 
-    const p = document.createElement("
+$("supportMessageForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const input = $("supportMessageInput");
+  const message = input.value.trim();
+
+  if (!message) return;
+
+  const button = event.submitter;
+  button.disabled = true;
+
+  try {
+    await api("/support", {
+      method: "POST",
+      body: JSON.stringify({ message })
+    });
+
+    input.value = "";
+    await loadSupport();
+
+    showStatus("supportStatus", "Message sent successfully.");
+
+  } catch (error) {
+    showStatus("supportStatus", error.message);
+
+  } finally {
+    button.disabled = false;
+  }
+});
+
+// INITIALIZE
+
+initializeGoogle();
+restoreSession();
+</script>
+
+</body>
+</html>
