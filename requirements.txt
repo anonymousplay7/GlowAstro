@@ -1,9 +1,0 @@
-Flask
-Flask-Cors
-gunicorn
-google-auth
-requests
-itsdangerous
-Flask-SocketIO
-simple-websocket
-eventlet
