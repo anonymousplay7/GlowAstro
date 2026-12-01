@@ -4,5 +4,3 @@ gunicorn
 google-auth
 requests
 itsdangerous
-Flask-SocketIO
-simple-websocket
